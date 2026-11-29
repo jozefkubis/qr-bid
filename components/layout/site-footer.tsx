@@ -2,40 +2,54 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { LanguagePreview } from "@/components/layout/language-preview";
 import { Link } from "@/i18n/navigation";
+import { hasInformationPageLink, informationPageGroups } from "@/lib/information-pages";
 
 const copyrightYear = new Date().getFullYear();
 
 export async function SiteFooter() {
-  const t = await getTranslations("Footer");
-  const resourceKeys = ["terms", "privacy", "status", "documentation"] as const;
+  const t = await getTranslations("Information");
+
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-8 lg:py-5">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link
-            href="/"
-            className="inline-flex min-h-11 items-center rounded-soft font-heading text-base font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:text-lg"
-          >
-            QRBid
-          </Link>
-          <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-            © {copyrightYear} QRBid SaaS. {t("rights")}
-          </p>
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-5 py-5 md:grid-cols-3 md:gap-8 md:py-7">
+          <div>
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center rounded-soft font-heading text-lg font-semibold text-primary hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              QRBid
+            </Link>
+            <p className="max-w-40 text-sm text-muted-foreground">{t("tagline")}</p>
+          </div>
+          {Object.entries(informationPageGroups).map(([group, pages]) => {
+            const availablePages = pages.filter(hasInformationPageLink);
+            if (!availablePages.length) return null;
+
+            return (
+              <nav key={group} aria-label={t(group)}>
+                <p className="text-sm font-bold text-foreground md:pt-2">{t(group)}</p>
+                <ul className="mt-1">
+                  {availablePages.map((page) => (
+                    <li key={page}>
+                      <Link
+                        href={`/${page}`}
+                        className="inline-flex min-h-11 items-center rounded-soft text-sm text-muted-foreground hover:text-primary-hover hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                      >
+                        {t(`pages.${page}`)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            );
+          })}
         </div>
-        <div className="hidden flex-wrap items-center gap-x-5 gap-y-3 lg:flex">
-          <div role="group" aria-label={t("resourcesLabel")} className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            {resourceKeys.map((key) => (
-              <button key={key} type="button" disabled title={t("comingSoonTitle", { resource: t(key) })} className="min-h-11 cursor-not-allowed rounded-soft text-xs text-muted-foreground">
-                {t(key)}
-              </button>
-            ))}
-            <span className="text-xs text-muted-foreground">{t("comingSoon")}</span>
-          </div>
-          <div className="border-l border-border pl-5">
-            <Suspense fallback={<div className="min-h-13 min-w-24 rounded-full border border-border bg-surface-muted" />}>
-              <LanguagePreview />
-            </Suspense>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border py-2">
+          <small className="text-xs text-muted-foreground">{t("copyright", { year: String(copyrightYear) })}</small>
+          <Suspense fallback={<div aria-hidden="true" className="h-11 w-24" />}>
+            <LanguagePreview variant="footer" />
+          </Suspense>
         </div>
       </div>
     </footer>

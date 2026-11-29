@@ -305,15 +305,26 @@
     "title": "Ste pripravení vytvoriť svoju prvú aukciu?",
     "description": "Nastavte aukciu, zdieľajte odkaz alebo QR kód a umožnite záujemcom prihadzovať."
   },
-  "Footer": {
-    "rights": "Všetky práva vyhradené.",
-    "resourcesLabel": "Zdroje — pripravujeme",
-    "terms": "Podmienky",
-    "privacy": "Súkromie",
-    "status": "Stav",
-    "documentation": "Dokumentácia",
-    "comingSoon": "Pripravujeme",
-    "comingSoonTitle": "{resource} — pripravujeme"
+  "Information": {
+    "tagline": "Online aukcie cez QR kód.",
+    "product": "Produkt",
+    "legal": "Právne informácie",
+    "previewTitle": "Lokálna ukážka",
+    "previewDescription": "Obsah tejto stránky pribudne v ďalšej etape.",
+    "effectiveDate": "Dátum účinnosti",
+    "version": "Verzia",
+    "related": "Súvisiace stránky",
+    "copyright": "© {year} QRBid",
+    "pages": {
+      "how-it-works": "Ako to funguje",
+      "faq": "Časté otázky",
+      "auction-rules": "Pravidlá aukcií",
+      "contact": "Kontakt",
+      "terms": "Podmienky používania",
+      "privacy": "Ochrana osobných údajov",
+      "cookies": "Cookies",
+      "prohibited-items": "Zakázané predmety"
+    }
   },
   "AuctionForm": {
     "active": {

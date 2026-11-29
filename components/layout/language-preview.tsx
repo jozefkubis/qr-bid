@@ -10,7 +10,12 @@ import { saveLocalePreference } from "@/lib/locale-preference";
 
 const locales: AppLocale[] = ["en", "sk"];
 
-export function LanguagePreview({ compact = false }: { compact?: boolean }) {
+type LanguagePreviewProps = {
+  compact?: boolean;
+  variant?: "footer";
+};
+
+export function LanguagePreview({ compact = false, variant }: LanguagePreviewProps) {
   const locale = useLocale() as AppLocale;
   const pathname = usePathname();
   const router = useRouter();
@@ -65,9 +70,12 @@ export function LanguagePreview({ compact = false }: { compact?: boolean }) {
     );
   }
 
+  const isFooter = variant === "footer";
+  const languageOrder: AppLocale[] = isFooter ? ["sk", "en"] : locales;
+
   return (
-    <div role="group" aria-label={t("label")} aria-busy={isPending || undefined} className="inline-flex rounded-full border border-border bg-surface-muted p-1">
-      {locales.map((item) => {
+    <div role="group" aria-label={t("label")} aria-busy={isPending || undefined} className={isFooter ? "inline-flex items-center" : "inline-flex rounded-full border border-border bg-surface-muted p-1"}>
+      {languageOrder.map((item) => {
         const isActive = item === locale;
         return (
           <button
@@ -77,7 +85,7 @@ export function LanguagePreview({ compact = false }: { compact?: boolean }) {
             aria-label={t(item === "en" ? "english" : "slovak", { current: isActive ? t("current") : "" })}
             disabled={isPending}
             onClick={() => switchLocale(item)}
-            className={`min-h-11 min-w-11 cursor-pointer rounded-full px-2 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-wait ${isActive ? "bg-surface font-bold text-primary shadow-sm" : "text-muted-foreground hover:text-primary"}`}
+            className={`min-h-11 min-w-11 cursor-pointer rounded-full px-2 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-wait ${isActive ? (isFooter ? "font-bold text-primary underline" : "bg-surface font-bold text-primary shadow-sm") : "text-muted-foreground hover:text-primary"}`}
           >
             {item.toUpperCase()}
           </button>

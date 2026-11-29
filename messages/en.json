@@ -305,15 +305,26 @@
     "title": "Ready to create your first auction?",
     "description": "Set up your auction, share a link or QR code, and let interested people place their bids."
   },
-  "Footer": {
-    "rights": "All rights reserved.",
-    "resourcesLabel": "Resources — coming soon",
-    "terms": "Terms",
-    "privacy": "Privacy",
-    "status": "Status",
-    "documentation": "Documentation",
-    "comingSoon": "Coming soon",
-    "comingSoonTitle": "{resource} coming soon"
+  "Information": {
+    "tagline": "Online auctions via QR codes.",
+    "product": "Product",
+    "legal": "Legal",
+    "previewTitle": "Local preview",
+    "previewDescription": "The content for this page will be added in a later stage.",
+    "effectiveDate": "Effective date",
+    "version": "Version",
+    "related": "Related pages",
+    "copyright": "© {year} QRBid",
+    "pages": {
+      "how-it-works": "How It Works",
+      "faq": "FAQ",
+      "auction-rules": "Auction Rules",
+      "contact": "Contact",
+      "terms": "Terms of Use",
+      "privacy": "Privacy Policy",
+      "cookies": "Cookies",
+      "prohibited-items": "Prohibited Items"
+    }
   },
   "AuctionForm": {
     "active": {

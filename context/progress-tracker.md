@@ -10,9 +10,11 @@ Update this file after meaningful implementation changes or approved product/arc
 
 - Feature 19 passed the product owner’s two-window acceptance against the hosted database. Production application deployment remains unverified. Feature 18 is manually accepted. Its database changes are live on hosted Supabase.
 
-- Dokumentácia Feature 20 a 21 a [centrálne právne rozhodnutia](legal-decisions.md) sú pripravené na kontrolu. Aplikačný stav sa týmto krokom nemení.
+- Dokumentácia Feature 20 a 21 a [centrálne právne rozhodnutia](legal-decisions.md) boli schválené ako základ vývoja. Feature 20 Stage A je implementovaná a manuálne akceptovaná.
 
 ## Completed
+
+- Feature 20 Stage A: spoločná Terra pätička, informačný layout a 16 lokalizovaných pracovných stránok iba v lokálnom vývoji. Produkčný build skrýva nepublikované odkazy. ESLint, TypeScript, produkčný build a `git diff --check` prešli. Chrome overil SK/EN pri 320, 375, 390, 768, 1280 a 1440 px, viditeľný fokus, prepnutie jazyka na rovnakej stránke, domovskú stránku a ukážkový detail aukcie. Produkčný server vrátil 404 pre všetkých 16 pracovných URL. Presmerovanie odhláseného používateľa z formulára funguje. Produktový vlastník potvrdil manuálnu akceptáciu Stage A.
 
 - The product owner confirmed Feature 19 manual acceptance against the hosted database. The form rejected an empty reason, accepted a valid public reason, and the cancelled state appeared in the bidder window.
 
@@ -263,8 +265,8 @@ Update this file after meaningful implementation changes or approved product/arc
 
 ## Next Up
 
-- Po kontrole dokumentácie pripraviť Feature 20 (trasy, pätička a štruktúra obsahu) a potom Feature 21 (upozornenia a potvrdenia). Právne a technické preverenie začať súbežne. Verejné znenie dokončiť podľa skutočne dostupných funkcií.
-- [Feature 20 – Legal & Information Pages](feature-specs/20-legal-information-pages.md) a [Feature 21 – Legal Notices & User Confirmations](feature-specs/21-legal-notices-user-confirmations.md) majú špecifikácie na kontrolu a čakajú na schválenie implementácie.
+- [Feature 20](feature-specs/20-legal-information-pages.md): A – Shared information layout & footer (implementovaná), B – How It Works & FAQ, C – Auction Rules & Prohibited Items, D – Terms of Use, Privacy Policy, Cookie Policy & Contact. Stage B čaká na schválenie implementácie.
+- [Feature 21](feature-specs/21-legal-notices-user-confirmations.md) čaká na schválenie implementácie.
 
 ### Plánované features s predbežným číslovaním
 
