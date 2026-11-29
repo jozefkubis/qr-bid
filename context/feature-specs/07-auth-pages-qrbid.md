@@ -94,7 +94,7 @@ Keep QRBid's public landing page and public auction viewing accessible without a
 
 ## 7. Deferred / explicitly out of scope
 
-- Collecting/verifying phone numbers and completing full profile data for users signing up via email/Google/Facebook. Plan a separate minimal onboarding step before the first bid or auction creation; do not silently make unverified assumptions about social-profile data.
+- Completing the minimal profile under [GDPR-004](../legal-decisions.md#gdpr-004--minimalizácia-údajov) for users signing up via email/Google/Facebook. Plan a separate minimal onboarding step before the first bid or auction creation; do not silently make unverified assumptions about social-profile data.
 - Supabase ↔ Clerk identity mapping, RLS policy changes, or user-record synchronization.
 - Bid creation, transaction validation, payment systems, notifications, or a new dashboard.
 - Custom OAuth implementation or Clerk internal UI reimplementation.

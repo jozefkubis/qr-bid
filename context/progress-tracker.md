@@ -10,6 +10,8 @@ Update this file after meaningful implementation changes or approved product/arc
 
 - Feature 19 passed the product owner’s two-window acceptance against the hosted database. Production application deployment remains unverified. Feature 18 is manually accepted. Its database changes are live on hosted Supabase.
 
+- Dokumentácia Feature 20 a 21 a [centrálne právne rozhodnutia](legal-decisions.md) sú pripravené na kontrolu. Aplikačný stav sa týmto krokom nemení.
+
 ## Completed
 
 - The product owner confirmed Feature 19 manual acceptance against the hosted database. The form rejected an empty reason, accepted a valid public reason, and the cancelled state appeared in the bidder window.
@@ -261,7 +263,23 @@ Update this file after meaningful implementation changes or approved product/arc
 
 ## Next Up
 
-- Choose the next feature with the product owner.
+- Po kontrole dokumentácie pripraviť Feature 20 (trasy, pätička a štruktúra obsahu) a potom Feature 21 (upozornenia a potvrdenia). Právne a technické preverenie začať súbežne. Verejné znenie dokončiť podľa skutočne dostupných funkcií.
+- [Feature 20 – Legal & Information Pages](feature-specs/20-legal-information-pages.md) a [Feature 21 – Legal Notices & User Confirmations](feature-specs/21-legal-notices-user-confirmations.md) majú špecifikácie na kontrolu a čakajú na schválenie implementácie.
+
+### Plánované features s predbežným číslovaním
+
+| Číslo | Feature | Súvislosť |
+| --- | --- | --- |
+| 22 | Reporting & Moderation | LEGAL-008 |
+| 23 | Privacy & Account Management | GDPR-003, GDPR-007 |
+| 24 | Data Retention & Cleanup | GDPR-002 |
+| 25 | Auction Result Rejection | LEGAL-003 |
+| 26 | Analytics & Performance | GDPR-005 |
+| 27 | Security & Production Readiness | GDPR-008 |
+
+Navrhované poradie po 20 a 21 je 22, 23 a 24 podľa právnych podmienok spustenia, potom 25 a 26 podľa schváleného rozsahu. Audit 27 začať priebežne a uzavrieť pred verejným štartom. Otvorené právne otázky a podmienky spustenia sú v [centrálnom dokumente](legal-decisions.md#otvorené-právne-otázky-a-podmienky-verejného-spustenia).
+
+### Ostatné otvorené overenia
 
 - Inspect the new auction's public detail, then verify My Bids, legacy fallback/backfill, EN/responsive views and the hosted column/constraint/RPC grants before completing location acceptance.
 - Inspect the live `get_my_bid_auctions()` grants/search path, then run the Feature 13 A/B acceptance block followed by ended, account-isolation, signed-out, empty and responsive EN/SK checks.
@@ -275,20 +293,20 @@ Update this file after meaningful implementation changes or approved product/arc
 
 ## Open Questions
 
-- How will full name and phone be collected and synchronized when a concrete profile flow needs them? Stage A stores only the internal UUID, verified Clerk subject and creation time; email verification remains in Clerk and phone is not verified.
-- What are the exact auction states and lifecycle transitions? Fixed end time without extension is approved (END-001); detailed closure implementation remains open.
+- Overiť skutočné polia Clerk a rozsah údajov podľa GDPR-004, potvrdenie veku 18+, evidenciu verzie prijatých podmienok a postup pre existujúce účty.
+- Feature 15 and 19 define existing finalization and early cancellation. Seller rejection after the result remains planned in Feature 25.
 - How are equal bids, currency precision, and concurrent bids handled? (Minimum-increment rule BID-002 is approved.)
 - Which non-price auction fields can be edited after bidding starts, and what additional cancellation UX details are required? Owner cancellation is allowed even after bids (END-002). Starting price, increment and end time are locked after the first accepted bid (EDIT-001); no automatic extension (END-001). A visible cancellation reason is mandatory (END-003).
-- What are the legal meaning of offers and the responsibilities of the auction owner?
+- Produktové pravidlá nezáväzných ponúk a povinnosti predávajúceho sú schválené v LEGAL-001 až LEGAL-004. Právny účinok a znenie pre verejnosť treba preveriť.
 - What notifications are mandatory for MVP and when are they sent?
-- WIN-001 through WIN-004 cover sequential offers, 48-hour windows and automatic progression on no response. Still decide reliable offer delivery vs issuance timestamps, eligibility/ranking of multiple bids per person, contact sharing, notifications and legal effect.
-- What monetization model will QRBid use?
+- WIN-001 through WIN-004 cover sequential offers and automatic progression. Feature 15 uses one candidate per account based on its highest valid bid, and a 48-hour window measured from database issuance regardless of email delivery.
+- Počiatočná verzia je bezplatná podľa LEGAL-006. Budúca monetizácia ostáva otvorená.
 
 ## Architecture Decisions
 
 - Next.js App Router, React, TypeScript, Tailwind CSS.
 - Supabase PostgreSQL, Realtime, and Storage.
-- Clerk authentication with verified email required for bidding; collect phone without SMS verification in MVP.
+- Clerk authentication with verified email required for bidding. GDPR-004 supersedes the earlier phone collection decision recorded in the historical log.
 - Resend email, Vercel hosting, GitHub version control.
 - Simple Next.js modular monolith; no Prisma, Liveblocks, Trigger.dev, or microservices.
 - Bid acceptance must be validated server-side and handled transactionally in PostgreSQL.
@@ -304,7 +322,7 @@ Update this file after meaningful implementation changes or approved product/arc
 - WIN-001: if the highest-ranked bidder refuses, approach the next eligible bidder in descending bid amount order; continue until acceptance or exhaustion, with a right to decline at each step.
 - WIN-002: a next-ranked bidder has 48 hours to accept, measured from system issuance of the offer using trusted server/database time.
 - WIN-003: if an offer receives no response within 48 hours, it expires and the system automatically advances to the next eligible bidder, with concurrency-safe, idempotent progression.
-- WIN-004: the original highest-ranked bidder has 48 hours to accept; no response triggers expiry and progression. Delivery-based start was requested for this initial offer; reliable delivery detection and reconciliation with issuance-based WIN-002 are open.
+- WIN-004: the same issuance-based 48-hour window applies to the highest-ranked bidder. At or after expiry, the system advances if the bidder has not responded.
 - No public auction catalog in the MVP.
 
 ## Session Notes

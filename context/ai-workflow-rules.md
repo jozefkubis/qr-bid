@@ -44,6 +44,8 @@ Do not claim tests passed unless they were actually run.
 
 Update relevant context files when an approved decision changes requirements, architecture, UI rules, or code conventions. Avoid duplicating details between documents; refer to the owning context file instead.
 
+Use [legal-decisions.md](legal-decisions.md) as the approved product reference for implementation and public content. Check affected decisions when changing registration, auctions, privacy, notifications, analytics or operations. Use the tracker to distinguish implemented behavior, planned work and public-launch prerequisites.
+
 ## Before Moving On
 
 Continue to the next implementation unit only after the current unit has been reviewed and verified, and the developer approves proceeding.

@@ -73,7 +73,7 @@ Use a cookie for remembered manual selection (appropriate `sameSite`, path and s
 - Preserve configured email/password, Google and Facebook sign-in methods; do not alter the Clerk Dashboard settings or secrets.
 - Maintain the selected locale when opening/closing a modal, switching between sign-in and sign-up, returning from OAuth, resetting a password, signing out, or navigating to an auth-protected route. Use safe relative return URLs and existing Clerk redirect conventions.
 - Keep the Clerk `UserButton` and default profile/logout flows. Avoid reimplementing Clerk internals or replacing modal authentication with custom forms.
-- Preserve public access to auction detail links; authentication remains required for private actions. Email verification, onboarding phone/name collection and database authorization remain separate concerns.
+- Preserve public access to auction detail links; authentication remains required for private actions. Email verification, onboarding and name collection under [GDPR-004](../legal-decisions.md#gdpr-004--minimalizácia-údajov) and database authorization remain separate concerns.
 
 ## 7. Implementation sequence — small, verifiable steps
 

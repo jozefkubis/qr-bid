@@ -166,7 +166,7 @@ Show auctions the user participated in, their latest bid, current highest bid, a
 
 ### Profile
 
-Full name, email, phone number, and preferred language (EN/SK). Avoid unsupported SMS alerts, daily summaries, and advanced session-management UI.
+Full name, verified email, optional profile photo and preferred language (EN/SK). The planned privacy section follows [GDPR-007](legal-decisions.md#gdpr-007--práva-používateľov). Avoid unsupported SMS alerts, daily summaries, and advanced session-management UI.
 
 ## UX and Product Boundaries
 

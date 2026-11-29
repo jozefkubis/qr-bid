@@ -49,7 +49,7 @@ Store monetary values as exact decimal or integer minor units, **never floating-
 - A registered account may create auctions and bid on other users' auctions.
 - Auctions are **unlisted**: accessible by direct URL/QR, without a public catalog. Anyone with the URL can view the permitted public auction detail without signing in.
 - Authentication is required to place a bid or manage an auction. A verified email address in Clerk is additionally required to bid.
-- Full name, email, and phone are required at registration; phone verification by SMS is out of MVP scope. An unverified phone number is not proof of identity.
+- [GDPR-004](legal-decisions.md#gdpr-004--minimalizácia-údajov) defines the approved registration data scope and supersedes the earlier phone-collection requirement in AUTH-001. Verify the actual Clerk configuration before changing the registration flow.
 - Every server mutation verifies Clerk identity and ownership/permission; never trust user IDs, auction status, price, or deadlines supplied by the browser.
 - Stage B auction creation uses a Server Action that re-verifies Clerk identity, derives `owner_id` from the current profile and validates text, exact minor-unit money conversion and a future end time. Database constraints independently enforce title/description bounds, positive safe-range amounts, EUR and `ends_at > starts_at`.
 - Owner-scoped auction SELECT/INSERT uses RLS against the verified Clerk `sub` through `profiles`; authenticated UPDATE/DELETE and all anonymous auction grants remain absent until a later stage explicitly needs them.
@@ -149,7 +149,7 @@ Feature 18 derives public auction-scoped bidder numbers from each bidder's first
 
 ## Open Decisions — Resolve Before Implementation of Affected Features
 
-1. **Resolved (AUTH-001):** Clerk verifies email; full name, email, and phone are collected; phone is not verified in MVP. Exact collection/synchronization mechanics remain to be designed.
+1. **Resolved (AUTH-001):** Clerk verifies email. The approved data scope is governed by GDPR-004. Collection and synchronization details require verification.
 2. **Resolved (BID-001):** Auction owners cannot bid on their own auctions.
 3. **Resolved (BID-002):** Minimum increment is a lower bound; higher arbitrary amounts are permitted (subject to currency precision).
 4. **Resolved (BID-003):** The first bid may equal the starting price; subsequent bids must meet BID-002.
@@ -162,13 +162,13 @@ Feature 18 derives public auction-scoped bidder numbers from each bidder's first
 11. **Resolved (WIN-002):** Every contacted bidder has 48 hours from database-backed availability in My Bids; email failure or retry does not change the deadline.
 12. **Resolved (WIN-003):** An unanswered offer expires after 48 hours and the next eligible bidder is contacted automatically.
 13. **Resolved (WIN-004):** After locking, database time decides the boundary; equality with `expires_at` means expired.
-14. Still open: currency and precision, bid cancellations, and tie/concurrency behavior.
+14. Still open: remaining currency, precision and tie/concurrency questions. LEGAL-002 excludes self-service bid withdrawal or deletion.
 15. Auction lifecycle: draft/publish, edits to other fields after first bid, cancellation UX details, precise end semantics.
 16. **Resolved for MVP:** current confirmed owner/bidder pair sees only name and verified email after confirmation; phone is not shared and access is removed on withdrawal. Display name comes from the server-verified Clerk profile, while the private QRBid profile persists display name and `preferred_locale` with `en` fallback. Confirming interest permits direct email contact and continued discussion, but is not payment, automatic sale completion or an automatic contract inside QRBid.
 17. **Resolved for Stage A:** native Clerk Third-Party Auth, request-scoped user token, text `sub` mapped to an internal profile UUID, and least-privilege profile RLS. Hosted configuration and A/B/anonymous verification remain pending.
 18. **Resolved for Feature 15:** approximately minutely Supabase Cron, protected QRBid outbox worker with a Vault-held dedicated secret, stable idempotency and retries after 1, 5 and 30 minutes.
-19. **Partially resolved for Stage C:** unlisted auction media uses public object reads, with owner-only active-auction upload/delete; five files, 5 MB each, JPEG/PNG/WebP. Long-term retention and GDPR policy remain open.
-20. Monetization (not required for first working auction).
+19. **Partially resolved for Stage C:** unlisted auction media uses public object reads, with owner-only active-auction upload/delete; five files, 5 MB each, JPEG/PNG/WebP. The approved retention targets are in GDPR-002. Public media access and participant history require a future implementation and legal and technical review.
+20. The initial release is free under LEGAL-006. Future monetization remains open.
 
 ## Architecture Invariants
 

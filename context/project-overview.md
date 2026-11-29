@@ -6,6 +6,8 @@ QRBid is a simple web-based SaaS application for creating and managing time-limi
 
 Auctions are accessible to anyone who has the link, but they are not listed in a public marketplace or searchable auction catalog. A visitor can view an auction without an account; placing a bid requires registration or sign-in.
 
+QRBid collects non-binding price offers for private sellers. Any subsequent sale is agreed outside QRBid. Future features must follow the approved [legal and product decisions](legal-decisions.md), including the review requirements for public launch.
+
 ## Goals
 
 1. Allow a registered user to create and manage an auction with minimal effort.
@@ -32,7 +34,7 @@ Auctions are accessible to anyone who has the link, but they are not listed in a
 2. The owner enters an auction title, public free-text location, description, photos, starting price, minimum bid increment, and closing date/time.
 3. The app creates a unique auction URL and QR code; the owner can share the link or download an A4 PDF poster.
 4. An interested person scans the QR code or opens the link and sees the auction detail without signing in.
-5. To place a bid, the visitor signs in or registers, providing their name, email address, and phone number. After authentication, they return to the same auction.
+5. To place a bid, the visitor signs in or registers, providing their name and verified email address. After authentication, they return to the same auction.
 6. The bidder sees the current price, minimum next bid, countdown, and bid history, and submits a bid.
 7. The system validates and saves accepted bids securely; connected visitors see updated auction information in real time.
 8. At the closing time, no further bids are accepted. The highest valid bid determines the provisional winning bidder under the auction rules.
@@ -45,8 +47,8 @@ Auctions are accessible to anyone who has the link, but they are not listed in a
 
 - One account can act as both auction owner and bidder.
 - Registration/sign-in is required for creating auctions or placing bids.
-- User profile includes name, email, and phone number.
-- Exact verification and sign-in methods remain to be decided.
+- The approved account scope includes full name, verified email and an optional profile photo. The minimum account age is 18.
+- Registration confirmation and the actual data collected by Clerk require verification under [GDPR-004](legal-decisions.md#gdpr-004--minimalizácia-údajov).
 
 ### Auction Creation and Management
 
@@ -119,16 +121,16 @@ Auctions are accessible to anyone who has the link, but they are not listed in a
 
 ## Open Product Decisions
 
-1. How will email and phone number verification work during registration?
-2. Can an auction owner bid on their own auction? (Recommendation: no.)
-3. Can an accepted bid be withdrawn or edited? (Recommendation: no.)
+1. How will registration apply the age and data-minimization rules in GDPR-004?
+2. Resolved by BID-001. Owners cannot bid on their own auctions.
+3. Resolved by LEGAL-002. Users cannot independently withdraw or delete an accepted bid.
 4. What happens when two bids have the same amount or arrive near the deadline?
 5. Is the closing time fixed, or does a last-minute bid extend it?
 6. What auction lifecycle states and owner editing/cancellation rules are needed?
 7. What contact information can be shown to other participants, and when?
 8. Which additional notifications, if any, are necessary for the MVP?
-9. Are bids legally binding offers, or non-binding expressions of interest? What wording is appropriate?
-10. How will the SaaS eventually charge auction creators? (Not required for the first MVP.)
+9. Non-binding bids are the approved product model under LEGAL-001. Legal characterization and public wording require review.
+10. The initial release is free under LEGAL-006. Future monetization remains open.
 
 ## Success Criteria
 
