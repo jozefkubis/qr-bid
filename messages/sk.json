@@ -333,7 +333,7 @@
         "steps": {
           "create": {
             "title": "Vytvorte aukciu",
-            "description": "Pridajte fotografie, opíšte predmet a nastavte vyvolávaciu cenu, minimálne navýšenie a čas ukončenia aukcie."
+            "description": "Pridajte fotografie, opíšte predmet, uveďte jeho lokalitu a nastavte vyvolávaciu cenu, minimálne navýšenie a čas ukončenia aukcie."
           },
           "share": {
             "title": "Zdieľajte QR kód",
@@ -367,7 +367,7 @@
           },
           "place": {
             "title": "Pridajte svoju ponuku",
-            "description": "Prihláste sa, zadajte požadovanú sumu a potvrďte prihodenie."
+            "description": "Prihláste sa pomocou účtu s overenou e-mailovou adresou, zadajte požadovanú sumu a potvrďte prihodenie."
           },
           "result": {
             "title": "Počkajte na výsledok",
@@ -430,7 +430,7 @@
           "questions": {
             "create": {
               "question": "Ako vytvorím aukciu?",
-              "answer": "Prihláste sa, vyplňte názov a opis predmetu, pridajte fotografie, nastavte vyvolávaciu cenu, minimálne navýšenie a čas ukončenia aukcie."
+              "answer": "Prihláste sa, vyplňte názov, opis a lokalitu predmetu, pridajte fotografie a nastavte vyvolávaciu cenu, minimálne navýšenie a čas ukončenia aukcie."
             },
             "items": {
               "question": "Čo môžem predávať?",
@@ -459,7 +459,7 @@
           "questions": {
             "place": {
               "question": "Ako môžem prihodiť?",
-              "answer": "Otvorte aukciu pomocou odkazu alebo QR kódu, prihláste sa, zadajte požadovanú sumu a potvrďte svoju ponuku."
+              "answer": "Otvorte aukciu pomocou odkazu alebo QR kódu, prihláste sa pomocou účtu s overenou e-mailovou adresou, zadajte požadovanú sumu a potvrďte svoju ponuku."
             },
             "minimum": {
               "question": "Aká je minimálna výška ponuky?",
@@ -512,6 +512,354 @@
             }
           }
         }
+      }
+    },
+    "AuctionRules": {
+      "title": "Pravidlá aukcií",
+      "intro": "Naším cieľom je vytvoriť jednoduché, transparentné a férové prostredie pre predávajúcich a záujemcov. Dodržiavaním nasledujúcich pravidiel pomáhate budovať dôveryhodnú komunitu QRBid.",
+      "contents": "Obsah",
+      "sections": {
+        "nature": {
+          "title": "Charakter aukcií",
+          "body": {
+            "before": [
+              "QRBid je online platforma na získavanie nezáväzných cenových ponúk od záujemcov."
+            ],
+            "items": [
+              "Prihodenie nezakladá povinnosť predmet kúpiť ani predať.",
+              "Najvyššia ponuka automaticky nezakladá nárok na kúpu predmetu.",
+              "Potvrdením záujmu automaticky nevzniká kúpna zmluva.",
+              "Predaj, platba a odovzdanie predmetu prebiehajú mimo platformy QRBid."
+            ],
+            "after": [
+              "QRBid nie je zmluvnou stranou následného predaja."
+            ]
+          }
+        },
+        "eligibility": {
+          "title": "Kto môže používať QRBid",
+          "body": {
+            "before": [
+              "Používateľský účet je určený pre osoby vo veku 18 rokov a viac.",
+              "V aktuálnej verzii je predaj určený výhradne pre súkromné osoby, ktoré nekonajú v rámci podnikateľskej alebo profesionálnej činnosti.",
+              "Používatelia sú povinní poskytovať pravdivé údaje a nezneužívať používateľské účty.",
+              "Na prihadzovanie je potrebný používateľský účet s overenou e-mailovou adresou."
+            ]
+          }
+        },
+        "seller-responsibilities": {
+          "title": "Povinnosti predávajúceho",
+          "body": {
+            "before": [
+              "Predávajúci je povinný:"
+            ],
+            "items": [
+              "Byť vlastníkom ponúkaného predmetu alebo mať oprávnenie na jeho predaj.",
+              "Uvádzať pravdivé a nezavádzajúce informácie.",
+              "Informovať o známych podstatných poškodeniach a vadách predmetu.",
+              "Používať fotografie, ktoré je oprávnený zverejniť.",
+              "Vytvárať aukcie so skutočným záujmom predmet predať.",
+              "Nemanipulovať s cenovými ponukami.",
+              "Neprihadzovať na vlastnú aukciu.",
+              "Komunikovať so záujemcami korektne a v dobrej viere."
+            ]
+          }
+        },
+        "creation-and-editing": {
+          "title": "Vytvorenie a úprava aukcie",
+          "body": {
+            "before": [
+              "Pri vytváraní aukcie predávajúci zadáva najmä:"
+            ],
+            "items": [
+              "Názov predmetu.",
+              "Opis predmetu.",
+              "Lokalitu predmetu.",
+              "Fotografie.",
+              "Vyvolávaciu cenu.",
+              "Minimálne navýšenie ponuky.",
+              "Čas ukončenia aukcie."
+            ],
+            "after": [
+              "Aukcia je dostupná každému, kto má jej odkaz alebo QR kód.",
+              "Pred prijatím prvého prihodenia môže predávajúci upravovať údaje aukcie.",
+              "Po prijatí prvého prihodenia už nie je možné meniť pôvodné údaje a fotografie. Predávajúci môže zverejniť doplňujúcu informáciu.",
+              "Doplňujúce informácie nesmú byť použité na zavádzanie záujemcov alebo obchádzanie pravidiel aukcie."
+            ]
+          }
+        },
+        "bidder-responsibilities": {
+          "title": "Povinnosti prihadzujúceho",
+          "body": {
+            "before": [
+              "Prihadzujúci je povinný:"
+            ],
+            "items": [
+              "Prihadzovať iba pri skutočnom záujme o predmet.",
+              "Pred prihodením si prečítať opis a dostupné informácie o predmete.",
+              "Skontrolovať výšku ponuky pred jej potvrdením.",
+              "Nemanipulovať s cenou aukcie.",
+              "Nezneužívať používateľské účty.",
+              "Rešpektovať stanovené pravidlá a lehoty.",
+              "Komunikovať s predávajúcim korektne a v dobrej viere."
+            ]
+          }
+        },
+        "bidding": {
+          "title": "Pravidlá prihadzovania",
+          "body": {
+            "before": [
+              "Prvá ponuka môže byť rovná vyvolávacej cene alebo vyššia.",
+              "Každá ďalšia ponuka musí byť minimálne o stanovené navýšenie vyššia ako aktuálna najvyššia ponuka.",
+              "Prihadzujúci môže zadať aj vyššiu sumu.",
+              "Potvrdené a zaznamenané prihodenie nie je možné samostatne odstrániť ani odvolať.",
+              "V prípade omylu alebo podozrenia na zneužitie účtu môže používateľ kontaktovať podporu QRBid.",
+              "História prihodení zobrazuje pridelené označenia prihadzujúcich, výšku ponúk a čas ich zaznamenania. Skutočné mená prihadzujúcich nie sú súčasťou verejnej histórie."
+            ]
+          }
+        },
+        "cancellation": {
+          "title": "Predčasné zrušenie aukcie",
+          "body": {
+            "before": [
+              "Predávajúci môže aktívnu aukciu predčasne zrušiť, a to aj v prípade, že už boli prijaté cenové ponuky.",
+              "Pri zrušení musí uviesť pravdivý dôvod.",
+              "Dôvod zrušenia je verejne dostupný a nesmie obsahovať osobné údaje iných osôb ani nevhodný obsah.",
+              "Po zrušení aukcie:"
+            ],
+            "items": [
+              "Nie je možné ďalej prihadzovať.",
+              "Aukcia nemá víťaza.",
+              "Výsledkové výzvy sa nevytvárajú.",
+              "História prihodení zostáva zachovaná.",
+              "Aukcia je označená ako zrušená."
+            ],
+            "after": [
+              "Zrušenie aukcie je nevratné."
+            ]
+          }
+        },
+        "auction-ending": {
+          "title": "Riadne ukončenie aukcie",
+          "body": {
+            "before": [
+              "Každá aukcia má stanovený čas ukončenia.",
+              "Prihodenie krátko pred koncom aukcie automaticky nepredlžuje jej trvanie.",
+              "Ak aukcia riadne skončí a obsahuje platné ponuky, QRBid vytvorí výsledkovú výzvu pre oprávneného záujemcu s najvyššou ponukou.",
+              "Ak jeden používateľ prihodil viackrát, pri určovaní jeho poradia sa zohľadňuje jeho najvyššia platná ponuka.",
+              "Najvyššia ponuka sama osebe neznamená uskutočnenie predaja."
+            ]
+          }
+        },
+        "result-offer": {
+          "title": "Výsledková výzva",
+          "body": {
+            "before": [
+              "Oprávnený záujemca má 48 hodín od vydania výsledkovej výzvy na potvrdenie záujmu o kúpu predmetu.",
+              "Lehota nezávisí od času doručenia e-mailového upozornenia.",
+              "Záujemca môže:"
+            ],
+            "items": [
+              "Potvrdiť svoj záujem.",
+              "Odmietnuť výsledkovú výzvu bez uvedenia dôvodu.",
+              "Nechať uplynúť stanovenú lehotu."
+            ],
+            "after": [
+              "Ak záujemca výzvu odmietne alebo lehota uplynie, QRBid osloví ďalšieho oprávneného záujemcu podľa poradia ponúk, pokiaľ je k dispozícii.",
+              "Za odmietnutie výsledkovej výzvy QRBid neuplatňuje finančné sankcie."
+            ]
+          }
+        },
+        "confirming-interest": {
+          "title": "Potvrdenie záujmu",
+          "body": {
+            "before": [
+              "Po potvrdení záujmu sa predávajúcemu a záujemcovi vzájomne sprístupní:"
+            ],
+            "items": [
+              "Meno.",
+              "Overená e-mailová adresa."
+            ],
+            "after": [
+              "Kontaktné údaje sú dostupné v chránenej časti aplikácie oprávneným účastníkom.",
+              "Kontaktné údaje majú slúžiť na komunikáciu súvisiacu s predmetnou aukciou.",
+              "Potvrdením záujmu automaticky nevzniká kúpna zmluva ani povinnosť uskutočniť predaj."
+            ]
+          }
+        },
+        "ending-negotiations": {
+          "title": "Ukončenie rokovania",
+          "body": {
+            "before": [
+              "Predávajúci ani záujemca nie sú samotným potvrdením záujmu povinní uzatvoriť kúpnu zmluvu.",
+              "Ak sa záujemca rozhodne nepokračovať v rokovaní, mal by o tom predávajúceho informovať a uviesť dôvod.",
+              "Ak sa predávajúci rozhodne nepokračovať, má záujemcu informovať a uviesť pravdivý dôvod.",
+              "Obe strany by mali komunikovať korektne a bez zbytočného odkladu.",
+              "Ak záujemca oznámi, že už nemá záujem o kúpu, predávajúci môže prostredníctvom QRBid pokračovať s ďalším oprávneným záujemcom, pokiaľ je k dispozícii."
+            ]
+          }
+        },
+        "completing-sale": {
+          "title": "Dokončenie predaja",
+          "body": {
+            "before": [
+              "Predávajúci a záujemca sa priamo medzi sebou dohodnú na:"
+            ],
+            "items": [
+              "Konečných podmienkach predaja.",
+              "Spôsobe platby.",
+              "Odovzdaní predmetu.",
+              "Prípadných ďalších podmienkach."
+            ],
+            "after": [
+              "QRBid nespracúva platby ani nezabezpečuje dopravu.",
+              "Po uskutočnení predaja môže predávajúci označiť predaj v aplikácii ako dokončený.",
+              "Toto označenie predstavuje evidenciu predávajúceho, nie nezávislé overenie uskutočneného predaja zo strany QRBid."
+            ]
+          }
+        },
+        "prohibited-conduct": {
+          "title": "Zakázané správanie",
+          "body": {
+            "before": [
+              "Na platforme QRBid je zakázané najmä:"
+            ],
+            "items": [
+              "Vytvárať fiktívne alebo podvodné aukcie.",
+              "Umelo zvyšovať cenu predmetu.",
+              "Dohadovať sa s ďalšími používateľmi na manipulácii s cenou.",
+              "Používať viacero účtov na obchádzanie pravidiel.",
+              "Zámerne uvádzať nepravdivé alebo zavádzajúce informácie.",
+              "Zverejňovať zakázané predmety.",
+              "Zneužívať osobné alebo kontaktné údaje iných používateľov.",
+              "Obťažovať, podvádzať alebo poškodzovať ostatných používateľov.",
+              "Narušovať fungovanie platformy."
+            ]
+          }
+        },
+        "fair-use": {
+          "title": "Férové používanie QRBid",
+          "body": {
+            "before": [
+              "QRBid je založený na transparentnosti, skutočnom záujme a vzájomnom rešpekte.",
+              "Od všetkých používateľov očakávame zodpovedné správanie a dodržiavanie pravidiel.",
+              "Pred vytvorením aukcie sa oboznámte aj so zoznamom zakázaných predmetov a podmienkami používania platformy."
+            ]
+          }
+        }
+      }
+    },
+    "ProhibitedItems": {
+      "title": "Povolené a zakázané predmety",
+      "intro": "QRBid je určený na získavanie cenových ponúk na fyzický majetok. Pred vytvorením aukcie sa uistite, že ponúkaný predmet spĺňa naše pravidlá.",
+      "allowed": {
+        "title": "Čo môžete predávať",
+        "intro": "Prostredníctvom QRBid môžete ponúkať najmä:",
+        "items": [
+          "Nehnuteľnosti.",
+          "Parkovacie miesta.",
+          "Osobné vozidlá a motocykle.",
+          "Nábytok a vybavenie domácnosti.",
+          "Elektroniku a spotrebiče.",
+          "Počítače a príslušenstvo.",
+          "Športové vybavenie.",
+          "Bicykle.",
+          "Detský sortiment a hračky.",
+          "Zberateľské predmety.",
+          "Oblečenie a obuv.",
+          "Náradie a pracovné vybavenie.",
+          "Záhradné vybavenie.",
+          "Ostatný povolený fyzický majetok."
+        ],
+        "ownership": "Predávajúci musí byť vlastníkom predmetu alebo mať oprávnenie na jeho predaj.",
+        "legality": "Predaj musí byť v súlade s platnými právnymi predpismi."
+      },
+      "prohibited": {
+        "title": "Čo je zakázané predávať",
+        "intro": "Nasledujúce predmety a obsah nie je možné ponúkať prostredníctvom QRBid.",
+        "categories": {
+          "weapons": {
+            "title": "Zbrane a nebezpečné predmety",
+            "items": [
+              "Zbrane.",
+              "Strelivo.",
+              "Výbušniny.",
+              "Iné nezákonné alebo nebezpečné predmety."
+            ]
+          },
+          "drugs": {
+            "title": "Drogy a regulované výrobky",
+            "items": [
+              "Drogy a omamné látky.",
+              "Lieky.",
+              "Regulované zdravotnícke výrobky."
+            ]
+          },
+          "alcohol": {
+            "title": "Alkohol a tabakové výrobky",
+            "items": [
+              "Alkoholické nápoje.",
+              "Tabakové výrobky.",
+              "Nikotínové výrobky vrátane elektronických cigariet a nikotínových vrecúšok."
+            ]
+          },
+          "animals": {
+            "title": "Živé zvieratá",
+            "items": [
+              "Domáce zvieratá.",
+              "Hospodárske zvieratá.",
+              "Ostatné živé zvieratá."
+            ]
+          },
+          "property": {
+            "title": "Ukradnutý a nelegálny majetok",
+            "items": [
+              "Ukradnuté predmety.",
+              "Falzifikáty.",
+              "Nelegálne získaný majetok.",
+              "Predmety porušujúce autorské práva."
+            ]
+          },
+          "accounts": {
+            "title": "Osobné údaje a používateľské účty",
+            "items": [
+              "Osobné údaje.",
+              "Doklady totožnosti a iné osobné doklady.",
+              "Používateľské účty.",
+              "Prihlasovacie údaje."
+            ]
+          },
+          "financial": {
+            "title": "Finančné produkty",
+            "items": [
+              "Kryptomeny.",
+              "Cenné papiere.",
+              "Ostatné finančné produkty."
+            ]
+          },
+          "content": {
+            "title": "Nevhodný a nezákonný obsah",
+            "items": [
+              "Pornografický obsah.",
+              "Iný nezákonný alebo nebezpečný obsah."
+            ]
+          }
+        }
+      },
+      "unsupported": {
+        "title": "Čo QRBid momentálne nepodporuje",
+        "intro": "Nasledujúce kategórie nie sú súčasťou aktuálnej verzie platformy:",
+        "items": [
+          "Služby.",
+          "Digitálne produkty.",
+          "Komerčný predaj v rámci podnikateľskej činnosti."
+        ],
+        "scope": "Tieto obmedzenia vyplývajú zo súčasného zamerania QRBid na jednoduchý súkromný predaj fyzického majetku."
+      },
+      "responsibility": {
+        "title": "Zodpovednosť predávajúceho",
+        "rules": "Predávajúci zodpovedá za to, že ponúkaný predmet môže oprávnene predávať a jeho ponuka je v súlade s pravidlami QRBid a platnými právnymi predpismi.",
+        "support": "Ak si nie ste istí, či môžete konkrétny predmet ponúknuť, kontaktujte podporu QRBid ešte pred vytvorením aukcie."
       }
     }
   },

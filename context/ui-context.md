@@ -192,3 +192,8 @@ Full name, verified email, optional profile photo and preferred language (EN/SK)
 
 - How It Works uses the wide information layout with two step columns from 768 px, white Terra step cards, Lucide icons and a visible 01–05 sequence per group.
 - FAQ retains the default reading width. Native details and summary controls keep questions collapsed initially, allow multiple open answers and provide a visible keyboard focus.
+
+### Feature 20 Stage C – Auction Rules and Prohibited Items
+
+- Both pages keep the default information reading width. Auction Rules uses a numbered table of contents and native anchors with space for the sticky header.
+- Prohibited Items distinguishes allowed, prohibited and unsupported items with a heading, an icon and existing Terra accents. Document version and effective date are populated after approval.

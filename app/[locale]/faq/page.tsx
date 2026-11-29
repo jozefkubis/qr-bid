@@ -40,7 +40,7 @@ export default async function FaqPage({ params }: PageProps<"/[locale]/faq">) {
   const t = await getTranslations("Information.Faq");
 
   return (
-    <InformationPageLayout title={t("title")} relatedPages={["how-it-works"]}>
+    <InformationPageLayout title={t("title")} relatedPages={["how-it-works", "auction-rules", "prohibited-items"]}>
       <div className="space-y-8">
         {Object.entries(groups).map(([group, questions]) => (
           <section key={group} aria-labelledby={`faq-${group}`}>

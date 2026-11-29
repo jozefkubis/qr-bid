@@ -53,7 +53,7 @@ export default async function HowItWorksPage({ params }: PageProps<"/[locale]/ho
   const t = await getTranslations("Information.HowItWorks");
 
   return (
-    <InformationPageLayout wide title={t("title")} subtitle={t("intro")}>
+    <InformationPageLayout wide title={t("title")} subtitle={t("intro")} relatedPages={["auction-rules", "prohibited-items"]}>
       <div className="grid gap-8 md:grid-cols-2">
         {(["sell", "bid"] as const).map((group) => (
           <section key={group} aria-labelledby={`steps-${group}`}>

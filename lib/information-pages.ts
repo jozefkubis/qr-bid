@@ -7,7 +7,7 @@ export const informationPageGroups = {
 
 export type InformationPage = (typeof informationPageGroups)[keyof typeof informationPageGroups][number];
 
-const completedInformationPages: readonly InformationPage[] = ["how-it-works", "faq"];
+const completedInformationPages: readonly InformationPage[] = ["how-it-works", "faq", "auction-rules", "prohibited-items"];
 
 export const informationPreviewPages = Object.values(informationPageGroups).flat()
   .filter((page) => !completedInformationPages.includes(page));

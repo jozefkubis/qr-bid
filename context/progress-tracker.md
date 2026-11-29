@@ -10,7 +10,7 @@ Update this file after meaningful implementation changes or approved product/arc
 
 - Feature 19 passed the product owner’s two-window acceptance against the hosted database. Production application deployment remains unverified. Feature 18 is manually accepted. Its database changes are live on hosted Supabase.
 
-- Dokumentácia Feature 20 a 21 a [centrálne právne rozhodnutia](legal-decisions.md) boli schválené ako základ vývoja. Feature 20 Stage A je manuálne akceptovaná. Stage B je implementovaná a čaká na manuálnu akceptáciu.
+- Dokumentácia Feature 20 a 21 a [centrálne právne rozhodnutia](legal-decisions.md) boli schválené ako základ vývoja. Feature 20 Stage A je manuálne akceptovaná. Stage B a C sú implementované a čakajú na manuálnu akceptáciu.
 
 ## Completed
 
@@ -252,6 +252,8 @@ Update this file after meaningful implementation changes or approved product/arc
 
 ## In Progress
 
+- Feature 20 Stage C: statické SK/EN trasy Pravidlá aukcií (14 sekcií s kotvami) a Povolené a zakázané predmety. Pracovné texty a odkazy sú lokálne, všetkých 16 produkčných URL vracia 404 a pätička ich neponúka. Stage B má doplnenú lokalitu a požiadavku na overený e-mail. ESLint, samostatný TypeScript, produkčný build a `git diff --check` prešli. Chrome pri 320, 375, 390, 768, 1280 a 1440 px v SK/EN overil 14 sekcií, kotvy a viditeľnosť nadpisov, kompletné zoznamy, fokus, navigáciu a zachovanie trasy aj kotvy po zmene jazyka. Pred publikovaním overiť vynútenie overeného e-mailu, právne formulácie, funkčný kontakt podpory, verziu a účinnosť.
+
 - Feature 20 Stage B: statické SK/EN trasy How It Works a FAQ, dva návody po piatich krokoch a 24 otázok v štyroch skupinách. `publishedInformationPages` je prázdny. ESLint, TypeScript, produkčný build a `git diff --check` prešli. Chrome overil obe stránky v SK/EN pri 320, 375, 390, 768, 1280 a 1440 px, obsah, natívne ovládanie otázok, prepnutie jazyka a navigáciu. Lokálny produkčný server vrátil 404 pre všetkých 16 informačných URL a neponúkol odkazy na nepublikované stránky. Pozri [rozloženie, texty a podmienky publikovania](feature-specs/20-legal-information-pages.md#stage-b--ako-to-funguje-a-časté-otázky).
 
 - Feature 19 is manually accepted. Production application deployment and the hosted Storage write path remain unverified. Verify the server-side Supabase credential in the deployment environment.
@@ -267,7 +269,7 @@ Update this file after meaningful implementation changes or approved product/arc
 
 ## Next Up
 
-- [Feature 20](feature-specs/20-legal-information-pages.md): A – Shared information layout & footer (implementovaná), B – How It Works & FAQ, C – Auction Rules & Prohibited Items, D – Terms of Use, Privacy Policy, Cookie Policy & Contact. Stage B je implementovaná pre lokálne testovanie. Verejné sprístupnenie čaká na schválenie obsahu, právne preverenie a funkčný kontakt podpory. Stage C čaká na schválenie implementácie.
+- [Feature 20](feature-specs/20-legal-information-pages.md): A – Shared information layout & footer (implementovaná), B – How It Works & FAQ, C – Auction Rules & Prohibited Items, D – Terms of Use, Privacy Policy, Cookie Policy & Contact. Stage B je implementovaná pre lokálne testovanie. Verejné sprístupnenie čaká na schválenie obsahu, právne preverenie a funkčný kontakt podpory. Stage C je implementovaná pre lokálne testovanie. Stage D čaká na schválenie implementácie.
 - [Feature 21](feature-specs/21-legal-notices-user-confirmations.md) čaká na schválenie implementácie.
 
 ### Plánované features s predbežným číslovaním

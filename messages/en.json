@@ -333,7 +333,7 @@
         "steps": {
           "create": {
             "title": "Create an auction",
-            "description": "Add photos, describe your item and set the starting price, minimum bid increment and auction deadline."
+            "description": "Add photos, describe your item, specify its location, and set the starting price, minimum bid increment and auction deadline."
           },
           "share": {
             "title": "Share your QR code",
@@ -367,7 +367,7 @@
           },
           "place": {
             "title": "Place your bid",
-            "description": "Sign in, enter your desired amount and confirm your bid."
+            "description": "Sign in using an account with a verified email address, enter your desired amount and confirm your bid."
           },
           "result": {
             "title": "Wait for the result",
@@ -430,7 +430,7 @@
           "questions": {
             "create": {
               "question": "How do I create an auction?",
-              "answer": "Sign in, enter the item's title and description, add photos, and set the starting price, minimum bid increment and auction deadline."
+              "answer": "Sign in, enter the item's title, description and location, add photos, and set the starting price, minimum bid increment and auction deadline."
             },
             "items": {
               "question": "What can I sell?",
@@ -459,7 +459,7 @@
           "questions": {
             "place": {
               "question": "How do I place a bid?",
-              "answer": "Open the auction using its link or QR code, sign in, enter your desired amount and confirm your bid."
+              "answer": "Open the auction using its link or QR code, sign in using an account with a verified email address, enter your desired amount and confirm your bid."
             },
             "minimum": {
               "question": "What is the minimum bid amount?",
@@ -512,6 +512,354 @@
             }
           }
         }
+      }
+    },
+    "AuctionRules": {
+      "title": "Auction Rules",
+      "intro": "Our goal is to create a simple, transparent and fair environment for sellers and interested buyers. By following these rules, you help build a trustworthy QRBid community.",
+      "contents": "Contents",
+      "sections": {
+        "nature": {
+          "title": "Nature of auctions",
+          "body": {
+            "before": [
+              "QRBid is an online platform for collecting non-binding price offers from interested buyers."
+            ],
+            "items": [
+              "Placing a bid does not create an obligation to buy or sell the item.",
+              "The highest bid does not automatically grant the right to purchase the item.",
+              "Confirming interest does not automatically create a purchase agreement.",
+              "The sale, payment and transfer of the item take place outside QRBid."
+            ],
+            "after": [
+              "QRBid is not a contracting party to the subsequent sale."
+            ]
+          }
+        },
+        "eligibility": {
+          "title": "Who can use QRBid",
+          "body": {
+            "before": [
+              "User accounts are intended for people aged 18 or older.",
+              "In the current version, selling is exclusively intended for private individuals acting outside their business or professional activities.",
+              "Users must provide truthful information and must not misuse user accounts.",
+              "A user account with a verified email address is required to place bids."
+            ]
+          }
+        },
+        "seller-responsibilities": {
+          "title": "Seller responsibilities",
+          "body": {
+            "before": [
+              "Sellers must:"
+            ],
+            "items": [
+              "Own the offered item or be authorised to sell it.",
+              "Provide truthful and non-misleading information.",
+              "Disclose known significant damage and defects.",
+              "Use photographs they are authorised to publish.",
+              "Create auctions with a genuine intention to sell.",
+              "Refrain from manipulating price offers.",
+              "Refrain from bidding on their own auctions.",
+              "Communicate fairly and in good faith with interested buyers."
+            ]
+          }
+        },
+        "creation-and-editing": {
+          "title": "Creating and editing auctions",
+          "body": {
+            "before": [
+              "When creating an auction, the seller provides information including:"
+            ],
+            "items": [
+              "Item title.",
+              "Item description.",
+              "Item location.",
+              "Photographs.",
+              "Starting price.",
+              "Minimum bid increment.",
+              "Auction deadline."
+            ],
+            "after": [
+              "Anyone with the auction link or QR code can access the auction.",
+              "Before the first bid is accepted, the seller can edit the auction details.",
+              "Once the first bid has been accepted, the original details and photographs can no longer be changed. The seller may publish additional information.",
+              "Additional information must not be used to mislead interested buyers or circumvent auction rules."
+            ]
+          }
+        },
+        "bidder-responsibilities": {
+          "title": "Bidder responsibilities",
+          "body": {
+            "before": [
+              "Bidders must:"
+            ],
+            "items": [
+              "Place bids only when genuinely interested in the item.",
+              "Review the description and available information before bidding.",
+              "Check the bid amount before confirming it.",
+              "Refrain from manipulating the auction price.",
+              "Refrain from misusing user accounts.",
+              "Respect the applicable rules and deadlines.",
+              "Communicate fairly and in good faith with the seller."
+            ]
+          }
+        },
+        "bidding": {
+          "title": "Bidding rules",
+          "body": {
+            "before": [
+              "The first bid may equal or exceed the starting price.",
+              "Each subsequent bid must exceed the current highest bid by at least the specified minimum increment.",
+              "Bidders may enter a higher amount.",
+              "A confirmed and recorded bid cannot be independently removed or withdrawn.",
+              "If a user makes a mistake or suspects misuse of their account, they may contact QRBid support.",
+              "The bid history displays assigned bidder labels, bid amounts and recording times. Bidders' real names are not included in the public bid history."
+            ]
+          }
+        },
+        "cancellation": {
+          "title": "Early auction cancellation",
+          "body": {
+            "before": [
+              "The seller may cancel an active auction early, even after bids have been accepted.",
+              "The seller must provide a truthful reason for cancellation.",
+              "The cancellation reason is publicly available and must not contain other people's personal data or inappropriate content.",
+              "After cancellation:"
+            ],
+            "items": [
+              "No further bids can be placed.",
+              "The auction has no winner.",
+              "No result offers are created.",
+              "The bid history is preserved.",
+              "The auction is marked as cancelled."
+            ],
+            "after": [
+              "Auction cancellation is irreversible."
+            ]
+          }
+        },
+        "auction-ending": {
+          "title": "Normal auction ending",
+          "body": {
+            "before": [
+              "Each auction has a fixed deadline.",
+              "A bid placed shortly before the deadline does not automatically extend the auction.",
+              "If an auction ends normally and contains valid bids, QRBid creates a result offer for the eligible bidder with the highest bid.",
+              "If a user has placed multiple bids, their highest valid bid is used to determine their ranking.",
+              "The highest bid alone does not mean that a sale has taken place."
+            ]
+          }
+        },
+        "result-offer": {
+          "title": "Result offer",
+          "body": {
+            "before": [
+              "The eligible bidder has 48 hours from the issuance of the result offer to confirm their interest in purchasing the item.",
+              "The deadline does not depend on when the email notification is delivered.",
+              "The bidder may:"
+            ],
+            "items": [
+              "Confirm their interest.",
+              "Decline the result offer without providing a reason.",
+              "Allow the deadline to expire."
+            ],
+            "after": [
+              "If the bidder declines the offer or the deadline expires, QRBid contacts the next eligible bidder according to the bid ranking, if one is available.",
+              "QRBid does not impose financial penalties for declining a result offer."
+            ]
+          }
+        },
+        "confirming-interest": {
+          "title": "Confirming interest",
+          "body": {
+            "before": [
+              "Once interest is confirmed, the seller and interested buyer gain access to each other's:"
+            ],
+            "items": [
+              "Name.",
+              "Verified email address."
+            ],
+            "after": [
+              "Contact details are available to authorised participants in a protected area of the application.",
+              "Contact details should be used for communication relating to the relevant auction.",
+              "Confirming interest does not automatically create a purchase agreement or an obligation to complete the sale."
+            ]
+          }
+        },
+        "ending-negotiations": {
+          "title": "Ending negotiations",
+          "body": {
+            "before": [
+              "Neither the seller nor the interested buyer is required to enter into a purchase agreement solely because interest has been confirmed.",
+              "If the interested buyer decides not to continue negotiations, they should inform the seller and explain their reason.",
+              "If the seller decides not to proceed, they should inform the interested buyer and provide a truthful reason.",
+              "Both parties should communicate fairly and without undue delay.",
+              "If the interested buyer informs the seller that they are no longer interested in purchasing the item, the seller may use QRBid to proceed with the next eligible bidder, if one is available."
+            ]
+          }
+        },
+        "completing-sale": {
+          "title": "Completing the sale",
+          "body": {
+            "before": [
+              "The seller and interested buyer agree directly on:"
+            ],
+            "items": [
+              "Final terms of the sale.",
+              "Payment method.",
+              "Transfer of the item.",
+              "Any additional terms."
+            ],
+            "after": [
+              "QRBid does not process payments or arrange delivery.",
+              "After the sale has taken place, the seller may mark it as completed in the application.",
+              "This status represents the seller's record of the sale, not independent verification by QRBid."
+            ]
+          }
+        },
+        "prohibited-conduct": {
+          "title": "Prohibited conduct",
+          "body": {
+            "before": [
+              "The following conduct is prohibited on QRBid, including:"
+            ],
+            "items": [
+              "Creating fictitious or fraudulent auctions.",
+              "Artificially increasing item prices.",
+              "Coordinating with other users to manipulate prices.",
+              "Using multiple accounts to circumvent the rules.",
+              "Intentionally providing false or misleading information.",
+              "Listing prohibited items.",
+              "Misusing other users' personal data or contact details.",
+              "Harassing, defrauding or harming other users.",
+              "Disrupting the operation of the platform."
+            ]
+          }
+        },
+        "fair-use": {
+          "title": "Fair use of QRBid",
+          "body": {
+            "before": [
+              "QRBid is based on transparency, genuine interest and mutual respect.",
+              "We expect all users to act responsibly and follow the rules.",
+              "Before creating an auction, review the list of prohibited items and the platform's Terms of Use."
+            ]
+          }
+        }
+      }
+    },
+    "ProhibitedItems": {
+      "title": "Allowed and Prohibited Items",
+      "intro": "QRBid is intended for collecting price offers for physical property. Before creating an auction, make sure that the offered item complies with our rules.",
+      "allowed": {
+        "title": "What you can sell",
+        "intro": "You may use QRBid to offer items including:",
+        "items": [
+          "Real estate.",
+          "Parking spaces.",
+          "Cars and motorcycles.",
+          "Furniture and household equipment.",
+          "Electronics and appliances.",
+          "Computers and accessories.",
+          "Sports equipment.",
+          "Bicycles.",
+          "Children's products and toys.",
+          "Collectibles.",
+          "Clothing and footwear.",
+          "Tools and work equipment.",
+          "Garden equipment.",
+          "Other permitted physical property."
+        ],
+        "ownership": "The seller must own the item or be authorised to sell it.",
+        "legality": "The sale must comply with applicable laws."
+      },
+      "prohibited": {
+        "title": "What you cannot sell",
+        "intro": "The following items and content may not be offered through QRBid.",
+        "categories": {
+          "weapons": {
+            "title": "Weapons and dangerous items",
+            "items": [
+              "Weapons.",
+              "Ammunition.",
+              "Explosives.",
+              "Other illegal or dangerous items."
+            ]
+          },
+          "drugs": {
+            "title": "Drugs and regulated products",
+            "items": [
+              "Drugs and narcotic substances.",
+              "Medicines.",
+              "Regulated medical products."
+            ]
+          },
+          "alcohol": {
+            "title": "Alcohol and tobacco products",
+            "items": [
+              "Alcoholic beverages.",
+              "Tobacco products.",
+              "Nicotine products, including electronic cigarettes and nicotine pouches."
+            ]
+          },
+          "animals": {
+            "title": "Live animals",
+            "items": [
+              "Pets.",
+              "Farm animals.",
+              "Other live animals."
+            ]
+          },
+          "property": {
+            "title": "Stolen and illegal property",
+            "items": [
+              "Stolen items.",
+              "Counterfeit goods.",
+              "Illegally obtained property.",
+              "Items infringing copyright."
+            ]
+          },
+          "accounts": {
+            "title": "Personal data and user accounts",
+            "items": [
+              "Personal data.",
+              "Identity documents and other personal documents.",
+              "User accounts.",
+              "Login credentials."
+            ]
+          },
+          "financial": {
+            "title": "Financial products",
+            "items": [
+              "Cryptocurrencies.",
+              "Securities.",
+              "Other financial products."
+            ]
+          },
+          "content": {
+            "title": "Inappropriate and illegal content",
+            "items": [
+              "Pornographic content.",
+              "Other illegal or dangerous content."
+            ]
+          }
+        }
+      },
+      "unsupported": {
+        "title": "What QRBid does not currently support",
+        "intro": "The following categories are not part of the current version of the platform:",
+        "items": [
+          "Services.",
+          "Digital products.",
+          "Commercial sales conducted as part of business activities."
+        ],
+        "scope": "These restrictions reflect QRBid's current focus on simple private sales of physical property."
+      },
+      "responsibility": {
+        "title": "Seller responsibility",
+        "rules": "Sellers are responsible for ensuring that they are authorised to sell the offered item and that their listing complies with QRBid rules and applicable laws.",
+        "support": "If you are unsure whether a particular item may be offered, contact QRBid support before creating an auction."
       }
     }
   },
