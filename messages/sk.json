@@ -324,6 +324,195 @@
       "privacy": "Ochrana osobných údajov",
       "cookies": "Cookies",
       "prohibited-items": "Zakázané predmety"
+    },
+    "HowItWorks": {
+      "title": "Jednoduché aukcie. Bez komplikácií.",
+      "intro": "Vytvorte aukciu, zdieľajte QR kód a získavajte cenové ponuky od záujemcov. Všetko priamo vo webovom prehliadači.",
+      "sell": {
+        "title": "Chcem predávať",
+        "steps": {
+          "create": {
+            "title": "Vytvorte aukciu",
+            "description": "Pridajte fotografie, opíšte predmet a nastavte vyvolávaciu cenu, minimálne navýšenie a čas ukončenia aukcie."
+          },
+          "share": {
+            "title": "Zdieľajte QR kód",
+            "description": "Stiahnite si QR kód alebo plagát, prípadne zdieľajte odkaz na svoju aukciu."
+          },
+          "follow": {
+            "title": "Sledujte ponuky",
+            "description": "Sledujte nové prihodenia a aktuálnu cenu v reálnom čase."
+          },
+          "result": {
+            "title": "Počkajte na výsledok",
+            "description": "Po skončení aukcie QRBid postupne oslovuje oprávnených záujemcov podľa výšky ich ponúk."
+          },
+          "arrange": {
+            "title": "Dohodnite predaj",
+            "description": "Po potvrdení záujmu získate meno a overený e-mail záujemcu a môžete sa priamo dohodnúť na predaji."
+          }
+        }
+      },
+      "createAuction": "Vytvoriť aukciu",
+      "bid": {
+        "title": "Chcem prihadzovať",
+        "steps": {
+          "open": {
+            "title": "Otvorte aukciu",
+            "description": "Naskenujte QR kód alebo otvorte zdieľaný odkaz."
+          },
+          "review": {
+            "title": "Prezrite si predmet",
+            "description": "Skontrolujte fotografie, opis, aktuálnu cenu a zostávajúci čas."
+          },
+          "place": {
+            "title": "Pridajte svoju ponuku",
+            "description": "Prihláste sa, zadajte požadovanú sumu a potvrďte prihodenie."
+          },
+          "result": {
+            "title": "Počkajte na výsledok",
+            "description": "Ak dostanete výsledkovú výzvu, máte 48 hodín od jej vydania na potvrdenie záujmu."
+          },
+          "contact": {
+            "title": "Kontaktujte predávajúceho",
+            "description": "Po potvrdení záujmu získate meno a overený e-mail predávajúceho a môžete sa dohodnúť na kúpe."
+          }
+        }
+      },
+      "transparent": {
+        "title": "Jednoducho a transparentne",
+        "items": {
+          "fees": "Bez poplatkov za vytvorenie aukcie.",
+          "commission": "Bez provízie z predaja.",
+          "installation": "Bez inštalácie aplikácie.",
+          "nonBinding": "Nezáväzné cenové ponuky.",
+          "direct": "Priama dohoda medzi predávajúcim a záujemcom."
+        }
+      },
+      "moreQuestions": "Máte ďalšie otázky? Pozrite si naše časté otázky.",
+      "faqLink": "Časté otázky"
+    },
+    "Faq": {
+      "title": "Časté otázky",
+      "description": "Odpovede na časté otázky o QRBid, vytváraní aukcií, prihadzovaní a výsledkoch aukcií.",
+      "groups": {
+        "general": {
+          "title": "Všeobecné otázky",
+          "questions": {
+            "what": {
+              "question": "Čo je QRBid?",
+              "answer": "QRBid je online platforma, ktorá umožňuje jednoducho vytvárať aukcie, zdieľať ich pomocou QR kódu alebo odkazu a získavať cenové ponuky od záujemcov."
+            },
+            "cost": {
+              "question": "Je používanie QRBid bezplatné?",
+              "answer": "Áno. Vytváranie aukcií aj prihadzovanie je bezplatné. QRBid si neúčtuje províziu z predaja."
+            },
+            "installation": {
+              "question": "Potrebujem si nainštalovať aplikáciu?",
+              "answer": "Nie. QRBid funguje priamo vo webovom prehliadači na mobilnom telefóne, tablete alebo počítači."
+            },
+            "account": {
+              "question": "Potrebujem používateľský účet?",
+              "answer": "Na prezeranie aukcie nepotrebujete účet. Na vytvorenie aukcie alebo prihodenie sa musíte prihlásiť."
+            },
+            "eligibility": {
+              "question": "Kto môže používať QRBid?",
+              "answer": "QRBid je určený pre osoby vo veku 18 rokov a viac. Predaj je momentálne určený pre súkromné osoby, ktoré nekonajú v rámci podnikateľskej činnosti."
+            },
+            "binding": {
+              "question": "Sú cenové ponuky záväzné?",
+              "answer": "Nie. Cenové ponuky vyjadrujú záujem o kúpu predmetu. Samotné prihodenie ani potvrdenie záujmu automaticky nevytvára kúpnu zmluvu."
+            }
+          }
+        },
+        "selling": {
+          "title": "Predávanie",
+          "questions": {
+            "create": {
+              "question": "Ako vytvorím aukciu?",
+              "answer": "Prihláste sa, vyplňte názov a opis predmetu, pridajte fotografie, nastavte vyvolávaciu cenu, minimálne navýšenie a čas ukončenia aukcie."
+            },
+            "items": {
+              "question": "Čo môžem predávať?",
+              "answer": "Prostredníctvom QRBid môžete ponúkať napríklad nábytok, elektroniku, vozidlá, športové vybavenie, nehnuteľnosti alebo parkovacie miesta. Niektoré predmety sú zakázané."
+            },
+            "share": {
+              "question": "Ako môžem zdieľať svoju aukciu?",
+              "answer": "Každá aukcia má vlastný odkaz a QR kód. Môžete ich zdieľať s ďalšími ľuďmi alebo si stiahnuť plagát vo formáte PDF a vytlačiť ho."
+            },
+            "visibility": {
+              "question": "Kto môže vidieť moju aukciu?",
+              "answer": "Aukciu môže zobraziť každý, kto má jej odkaz alebo QR kód. QRBid momentálne neposkytuje verejný katalóg všetkých aukcií."
+            },
+            "edit": {
+              "question": "Môžem upraviť vytvorenú aukciu?",
+              "answer": "Pred prvým prihodením môžete upravovať údaje aukcie. Po prijatí prvej ponuky už pôvodné údaje nemôžete meniť, môžete však zverejniť doplňujúcu informáciu."
+            },
+            "cancel": {
+              "question": "Môžem aukciu predčasne zrušiť?",
+              "answer": "Áno. Aukciu môžete predčasne zrušiť aj po prijatí cenových ponúk. Musíte však uviesť pravdivý dôvod, ktorý bude verejne zobrazený. Zrušená aukcia nemá víťaza a nie je možné do nej ďalej prihadzovať."
+            }
+          }
+        },
+        "bidding": {
+          "title": "Prihadzovanie",
+          "questions": {
+            "place": {
+              "question": "Ako môžem prihodiť?",
+              "answer": "Otvorte aukciu pomocou odkazu alebo QR kódu, prihláste sa, zadajte požadovanú sumu a potvrďte svoju ponuku."
+            },
+            "minimum": {
+              "question": "Aká je minimálna výška ponuky?",
+              "answer": "Prvá ponuka môže byť rovná vyvolávacej cene. Každá ďalšia ponuka musí byť minimálne o stanovené navýšenie vyššia ako aktuálna najvyššia ponuka."
+            },
+            "higher": {
+              "question": "Môžem prihodiť viac ako minimálne navýšenie?",
+              "answer": "Áno. Môžete zadať aj vyššiu sumu podľa vlastného uváženia."
+            },
+            "withdraw": {
+              "question": "Môžem svoje prihodenie odvolať?",
+              "answer": "Zaznamenané prihodenie nemôžete samostatne odstrániť ani odvolať. Ak ste sa pomýlili alebo máte podozrenie na zneužitie účtu, kontaktujte podporu."
+            },
+            "identity": {
+              "question": "Vidia ostatní používatelia moje meno?",
+              "answer": "Vo verejnej histórii prihodení sa nezobrazuje vaše skutočné meno. Zobrazuje sa pridelené označenie prihadzujúceho, výška ponuky a čas prihodenia. Vaše meno a overený e-mail sa sprístupnia oprávnenému predávajúcemu až po potvrdení záujmu."
+            },
+            "extension": {
+              "question": "Predĺži sa aukcia pri prihodení v poslednej sekunde?",
+              "answer": "Nie. Aukcia má pevne stanovený čas ukončenia. Prihodenie krátko pred koncom jej trvanie automaticky nepredlžuje."
+            }
+          }
+        },
+        "completion": {
+          "title": "Ukončenie aukcie",
+          "questions": {
+            "result": {
+              "question": "Čo sa stane po skončení aukcie?",
+              "answer": "Ak aukcia riadne skončí a obsahuje platné ponuky, oprávnený záujemca s najvyššou ponukou dostane výsledkovú výzvu na potvrdenie záujmu o kúpu predmetu."
+            },
+            "deadline": {
+              "question": "Koľko času mám na potvrdenie záujmu?",
+              "answer": "Na potvrdenie máte 48 hodín od vydania výsledkovej výzvy. Lehota nezávisí od času doručenia e-mailového upozornenia."
+            },
+            "decline": {
+              "question": "Čo ak záujem nepotvrdím?",
+              "answer": "Ak výzvu odmietnete alebo uplynie stanovená lehota, QRBid osloví ďalšieho oprávneného záujemcu podľa poradia cenových ponúk, pokiaľ je takýto záujemca k dispozícii."
+            },
+            "confirm": {
+              "question": "Čo sa stane po potvrdení záujmu?",
+              "answer": "Predávajúcemu a záujemcovi sa vzájomne sprístupní meno a overená e-mailová adresa. Následne sa môžu priamo dohodnúť na podmienkach predaja, platbe a odovzdaní predmetu."
+            },
+            "changeMind": {
+              "question": "Môžem si kúpu rozmyslieť aj po potvrdení záujmu?",
+              "answer": "Áno. Potvrdenie záujmu automaticky nezakladá povinnosť predmet kúpiť. Ak sa rozhodnete nepokračovať, informujte predávajúceho a uveďte dôvod."
+            },
+            "payment": {
+              "question": "Ako prebieha platba a odovzdanie predmetu?",
+              "answer": "QRBid nespracúva platby ani nezabezpečuje dopravu. Spôsob platby, odovzdanie predmetu a ostatné podmienky predaja si dohodnú predávajúci a záujemca priamo medzi sebou."
+            }
+          }
+        }
+      }
     }
   },
   "AuctionForm": {

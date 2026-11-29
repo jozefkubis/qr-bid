@@ -60,7 +60,9 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
 
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const clientMessages = { ...await getMessages() };
+  // Information pages and their translations are rendered only on the server.
+  delete clientMessages.Information;
   const clerkLocalization = locale === "sk" ? skSK : enUS;
 
   return (
@@ -70,7 +72,7 @@ export default async function LocaleLayout({
       className={`${literata.variable} ${nunitoSans.variable} h-full scroll-pt-20 antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           <ClerkProvider
             afterSignOutUrl={`/${locale}`}
             localization={clerkLocalization}

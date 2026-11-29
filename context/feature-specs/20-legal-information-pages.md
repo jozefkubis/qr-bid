@@ -1,6 +1,6 @@
 # Feature 20 – Legal & Information Pages
 
-**Stav:** Stage A implementovaná a manuálne akceptovaná. Stage B až D sú plánované.
+**Stav:** Stage A implementovaná a manuálne akceptovaná. Stage B implementovaná a čaká na manuálnu akceptáciu. Stage C a D sú plánované.
 
 Riadiaci dokument je [Právne a produktové rozhodnutia](../legal-decisions.md). Domovská stránka už obsahuje sekciu Ako to funguje.
 
@@ -16,8 +16,15 @@ Riadiaci dokument je [Právne a produktové rozhodnutia](../legal-decisions.md).
 ### Stage A a postupné sprístupnenie
 
 - `InformationPageLayout` používa hlavičku z lokalizovaného layoutu a vykresľuje jednu spoločnú pätičku. Podporuje voliteľný podnadpis, dátum účinnosti, verziu a zoznam dostupných súvisiacich stránok.
-- Povolené slugy a skupiny pätičky sú v `lib/information-pages.ts`. Lokálne `npm run dev` otvára všetkých osem pracovných stránok v SK aj EN. Pracovné stránky sú označené ako lokálne ukážky a majú `noindex`. Pri produkčnom builde sa odkazy na ukážky skryjú a pracovná trasa vráti 404.
+- Povolené slugy a skupiny pätičky sú v `lib/information-pages.ts`. Lokálne `npm run dev` otvára dokončené testovacie stránky a priamy prístup k šiestim pracovným ukážkam v SK aj EN. Pätička v lokálnom vývoji odkazuje na dve stránky Stage B. Pracovné ukážky majú `noindex` a v produkčnom builde vracajú 404.
 - Po schválení konkrétnej stránky vytvoriť jej statickú trasu pod `app/[locale]/` so schváleným SK a EN obsahom. Statická trasa má prednosť pred dynamickou ukážkou. V tej istej zmene pridať slug medzi publikované odkazy. Overiť obe verzie a prepojenia v produkčnom builde pred nasadením. Právne dokumenty doplniť o schválenú verziu a dátum účinnosti.
+
+### Stage B – Ako to funguje a Časté otázky
+
+- Dve statické trasy v SK a EN používajú spoločný serverový `InformationPageLayout`. Schválené znenie a lokalizované metaúdaje sú v `messages/sk.json` a `messages/en.json` pod `Information.HowItWorks` a `Information.Faq`.
+- Ako to funguje má dva päťkrokové návody pre predávajúceho a prihadzujúceho, prehľad výhod a odkazy na vytvorenie aukcie a FAQ. Stĺpce sa zobrazia vedľa seba od 768 px. FAQ zoskupuje 24 otázok do štyroch tém. Natívne prvky `details` sú predvolene zatvorené a dajú sa otvárať nezávisle. FAQ odkazuje späť na návod.
+- `publishedInformationPages` ostáva prázdny. Dve statické stránky aj odkazy sú dostupné v lokálnom vývoji a majú `noindex`. Pred publikovaním preveriť právne formulácie a potvrdiť funkčný kontakt na podporu. Nedokončené trasy Stage C/D nemajú odkazy zo Stage B ani z pätičky.
+- Pred publikovaním navrhnúť spresnenie návodu a FAQ o povinnú lokalitu pri vytváraní aukcie. Pri prihadzovaní možno doplniť podmienku overeného e-mailu, ktorú už kód uplatňuje. Text o veku a súkromnom predaji opisuje schválené produktové pravidlá. Ich technické vynucovanie patrí do Feature 21.
 
 ## Trasy a obsah
 

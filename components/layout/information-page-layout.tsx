@@ -7,6 +7,7 @@ import { hasInformationPageLink, type InformationPage } from "@/lib/information-
 type InformationPageLayoutProps = {
   title: string;
   subtitle?: string;
+  wide?: boolean;
   children: ReactNode;
   effectiveDate?: Date;
   version?: string;
@@ -16,6 +17,7 @@ type InformationPageLayoutProps = {
 export async function InformationPageLayout({
   title,
   subtitle,
+  wide = false,
   children,
   effectiveDate,
   version,
@@ -27,7 +29,7 @@ export async function InformationPageLayout({
   return (
     <>
       <main className="flex-1 bg-background">
-        <article className="mx-auto w-full max-w-3xl px-4 py-10 wrap-anywhere sm:px-6 sm:py-14 lg:px-8">
+        <article className={`mx-auto w-full px-4 py-10 wrap-anywhere sm:px-6 sm:py-14 lg:px-8 ${wide ? "max-w-5xl" : "max-w-3xl"}`}>
           <header className="space-y-3">
             <h1 className="text-3xl font-semibold tracking-tight text-primary sm:text-4xl">{title}</h1>
             {subtitle && <p className="text-lg text-muted-foreground">{subtitle}</p>}

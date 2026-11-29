@@ -187,3 +187,8 @@ Full name, verified email, optional profile photo and preferred language (EN/SK)
 
 - The shared footer groups Product and Legal links, stacks on narrow screens and keeps the SK/EN switcher visible beneath the main groups. Render only available groups and links.
 - Information pages inherit the locale header and use one footer with Terra tokens, a cream background, a readable text column, optional document metadata and related navigation. See the [feature stages and publication rules](feature-specs/20-legal-information-pages.md).
+
+### Feature 20 Stage B – How It Works and FAQ
+
+- How It Works uses the wide information layout with two step columns from 768 px, white Terra step cards, Lucide icons and a visible 01–05 sequence per group.
+- FAQ retains the default reading width. Native details and summary controls keep questions collapsed initially, allow multiple open answers and provide a visible keyboard focus.

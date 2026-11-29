@@ -324,6 +324,195 @@
       "privacy": "Privacy Policy",
       "cookies": "Cookies",
       "prohibited-items": "Prohibited Items"
+    },
+    "HowItWorks": {
+      "title": "Simple auctions. No complications.",
+      "intro": "Create an auction, share a QR code and receive price offers from interested buyers. All directly in your web browser.",
+      "sell": {
+        "title": "I want to sell",
+        "steps": {
+          "create": {
+            "title": "Create an auction",
+            "description": "Add photos, describe your item and set the starting price, minimum bid increment and auction deadline."
+          },
+          "share": {
+            "title": "Share your QR code",
+            "description": "Download your QR code or printable poster, or share a link to your auction."
+          },
+          "follow": {
+            "title": "Follow the bids",
+            "description": "Follow new bids and the current price in real time."
+          },
+          "result": {
+            "title": "Wait for the result",
+            "description": "When the auction ends, QRBid contacts eligible bidders in descending order of their offers."
+          },
+          "arrange": {
+            "title": "Arrange the sale",
+            "description": "Once interest is confirmed, you receive the bidder's name and verified email address and can arrange the sale directly."
+          }
+        }
+      },
+      "createAuction": "Create an auction",
+      "bid": {
+        "title": "I want to bid",
+        "steps": {
+          "open": {
+            "title": "Open the auction",
+            "description": "Scan the QR code or open the shared link."
+          },
+          "review": {
+            "title": "Explore the item",
+            "description": "Review the photos, description, current price and remaining time."
+          },
+          "place": {
+            "title": "Place your bid",
+            "description": "Sign in, enter your desired amount and confirm your bid."
+          },
+          "result": {
+            "title": "Wait for the result",
+            "description": "If you receive a result offer, you have 48 hours from its issuance to confirm your interest."
+          },
+          "contact": {
+            "title": "Contact the seller",
+            "description": "Once you confirm your interest, you receive the seller's name and verified email address and can arrange the purchase."
+          }
+        }
+      },
+      "transparent": {
+        "title": "Simple and transparent",
+        "items": {
+          "fees": "No auction creation fees.",
+          "commission": "No sales commission.",
+          "installation": "No app installation required.",
+          "nonBinding": "Non-binding price offers.",
+          "direct": "Direct arrangements between sellers and interested buyers."
+        }
+      },
+      "moreQuestions": "Have more questions? Explore our frequently asked questions.",
+      "faqLink": "Frequently asked questions"
+    },
+    "Faq": {
+      "title": "FAQ",
+      "description": "Answers to frequently asked questions about QRBid, creating auctions, placing bids and auction results.",
+      "groups": {
+        "general": {
+          "title": "General questions",
+          "questions": {
+            "what": {
+              "question": "What is QRBid?",
+              "answer": "QRBid is an online platform that makes it easy to create auctions, share them using a QR code or link, and receive price offers from interested buyers."
+            },
+            "cost": {
+              "question": "Is QRBid free to use?",
+              "answer": "Yes. Creating auctions and placing bids is free. QRBid does not charge a sales commission."
+            },
+            "installation": {
+              "question": "Do I need to install an app?",
+              "answer": "No. QRBid works directly in your web browser on a smartphone, tablet or computer."
+            },
+            "account": {
+              "question": "Do I need an account?",
+              "answer": "You do not need an account to view an auction. You must sign in to create an auction or place a bid."
+            },
+            "eligibility": {
+              "question": "Who can use QRBid?",
+              "answer": "QRBid is intended for people aged 18 or older. Selling is currently intended for private individuals acting outside their business or professional activities."
+            },
+            "binding": {
+              "question": "Are price offers binding?",
+              "answer": "No. Price offers express interest in purchasing an item. Placing a bid or confirming interest does not automatically create a purchase agreement."
+            }
+          }
+        },
+        "selling": {
+          "title": "Selling",
+          "questions": {
+            "create": {
+              "question": "How do I create an auction?",
+              "answer": "Sign in, enter the item's title and description, add photos, and set the starting price, minimum bid increment and auction deadline."
+            },
+            "items": {
+              "question": "What can I sell?",
+              "answer": "You can use QRBid to offer items such as furniture, electronics, vehicles, sports equipment, real estate or parking spaces. Certain items are prohibited."
+            },
+            "share": {
+              "question": "How can I share my auction?",
+              "answer": "Each auction has its own link and QR code. You can share them with others or download a PDF poster and print it."
+            },
+            "visibility": {
+              "question": "Who can see my auction?",
+              "answer": "Anyone with the auction link or QR code can view it. QRBid currently does not provide a public catalogue of all auctions."
+            },
+            "edit": {
+              "question": "Can I edit my auction?",
+              "answer": "You can edit auction details before the first bid is placed. Once the first bid has been accepted, you can no longer change the original details, but you can publish additional information."
+            },
+            "cancel": {
+              "question": "Can I cancel my auction early?",
+              "answer": "Yes. You can cancel your auction early even after receiving bids. You must provide a truthful reason, which will be displayed publicly. A cancelled auction has no winner and no further bids can be placed."
+            }
+          }
+        },
+        "bidding": {
+          "title": "Bidding",
+          "questions": {
+            "place": {
+              "question": "How do I place a bid?",
+              "answer": "Open the auction using its link or QR code, sign in, enter your desired amount and confirm your bid."
+            },
+            "minimum": {
+              "question": "What is the minimum bid amount?",
+              "answer": "The first bid can equal the starting price. Each subsequent bid must exceed the current highest bid by at least the specified minimum increment."
+            },
+            "higher": {
+              "question": "Can I bid more than the minimum increment?",
+              "answer": "Yes. You can enter a higher amount at your discretion."
+            },
+            "withdraw": {
+              "question": "Can I withdraw my bid?",
+              "answer": "You cannot independently remove or withdraw a recorded bid. If you made a mistake or suspect misuse of your account, contact support."
+            },
+            "identity": {
+              "question": "Can other users see my name?",
+              "answer": "Your real name is not displayed in the public bid history. Instead, it shows your assigned bidder label, bid amount and time. Your name and verified email address are shared with the eligible seller only after you confirm your interest."
+            },
+            "extension": {
+              "question": "Does a last-second bid extend the auction?",
+              "answer": "No. Each auction has a fixed deadline. A bid placed shortly before the deadline does not automatically extend the auction."
+            }
+          }
+        },
+        "completion": {
+          "title": "Auction completion",
+          "questions": {
+            "result": {
+              "question": "What happens when an auction ends?",
+              "answer": "If an auction ends normally and has valid bids, the eligible bidder with the highest offer receives a result offer inviting them to confirm their interest in purchasing the item."
+            },
+            "deadline": {
+              "question": "How much time do I have to confirm my interest?",
+              "answer": "You have 48 hours from the issuance of the result offer to confirm your interest. The deadline does not depend on when the email notification is delivered."
+            },
+            "decline": {
+              "question": "What if I do not confirm my interest?",
+              "answer": "If you decline the offer or the deadline expires, QRBid contacts the next eligible bidder according to the ranking of price offers, if one is available."
+            },
+            "confirm": {
+              "question": "What happens after I confirm my interest?",
+              "answer": "The seller and interested buyer gain access to each other's name and verified email address. They can then directly arrange the terms of the sale, payment and transfer of the item."
+            },
+            "changeMind": {
+              "question": "Can I change my mind after confirming my interest?",
+              "answer": "Yes. Confirming interest does not automatically create an obligation to purchase the item. If you decide not to proceed, inform the seller and explain your reason."
+            },
+            "payment": {
+              "question": "How are payment and delivery arranged?",
+              "answer": "QRBid does not process payments or arrange delivery. The seller and interested buyer agree directly on payment, transfer of the item and other terms of the sale."
+            }
+          }
+        }
+      }
     }
   },
   "AuctionForm": {
