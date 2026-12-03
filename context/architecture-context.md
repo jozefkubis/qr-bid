@@ -16,7 +16,8 @@ Build a small, secure, maintainable QR-code auction SaaS as a **modular monolith
 | Database | Supabase PostgreSQL | Auctions, bids, user-linked records |
 | Live updates | Supabase Realtime | Display committed auction/bid changes; never validate bids |
 | Images | Supabase Storage | Auction photos with access policies |
-| Email | Resend | Transactional auction-result notifications from a database outbox |
+| Transactional email | Resend | Transactional auction-result notifications from a database outbox |
+| User correspondence | Zoho Mail | Communication through the approved [contact mailboxes](legal-decisions.md#kontaktné-adresy) |
 | Hosting | Vercel | Deploy Next.js application |
 | Version control | GitHub | Source and review history |
 | QR and PDF | Libraries to select later | Shareable auction QR and A4 poster export |

@@ -1,6 +1,6 @@
 # Feature 20 – Legal & Information Pages
 
-**Stav:** Stage A implementovaná a manuálne akceptovaná. Stage B implementovaná a čaká na manuálnu akceptáciu. Stage C implementovaná a čaká na manuálnu akceptáciu. Stage D je plánovaná.
+**Stav:** Stage A implementovaná a manuálne akceptovaná. Stage B implementovaná a čaká na manuálnu akceptáciu. Stage C implementovaná a čaká na manuálnu akceptáciu. Stage D je v plánovaní a Stage D.1 je rozpracovaná.
 
 Riadiaci dokument je [Právne a produktové rozhodnutia](../legal-decisions.md). Domovská stránka už obsahuje sekciu Ako to funguje.
 
@@ -61,3 +61,62 @@ Tabuľka uvádza logické cesty. Existujúci next-intl používa povinný prefix
 - Pri šírke 320 px aj na desktope sú odseky a navigácia čitateľné bez vodorovného posuvu. Nadpisy a odkazy sú zrozumiteľné aj pri navigácii klávesnicou a čítačkou obrazovky.
 - SK a EN majú zhodný význam a konzistentné pojmy **prihodenie / bid**, **výsledková výzva / result offer**, **potvrdiť záujem / confirm interest** a **dokončený predaj / completed sale**. Právne dokumenty zobrazujú schválenú rovnakú verziu a účinnosť.
 - Zverejnený obsah používa potvrdené identifikačné údaje a existujúce funkcie. Finálne právne texty sa zverejnia až po schválení.
+
+## Stage D.1 – Podmienky používania
+
+**Stav:** Rozpracované. Slovenský [pracovný návrh v1.0](../legal-drafts/terms-of-use.sk.md) je obsahovo schválený a zatiaľ neurčený na verejné publikovanie. Meno, adresa prevádzkovateľa a dátum účinnosti zostávajú otvorené. Obsahovo zhodná anglická verzia je budúca úloha. Pravidlá verziovania a prijatia upravuje [LEGAL-011](../legal-decisions.md#legal-011--verziovanie-právnych-dokumentov). Kontaktná stránka má vychádzať zo [schválených adries](../legal-decisions.md#kontaktné-adresy).
+
+### Kontrola oproti pravidlám a repozitáru
+
+| Článok | Zistenie a stav |
+| --- | --- |
+| 2, 5–8, 12–13 | Model nezáväzných ponúk a dohoda mimo QRBid sú schválené. Kód blokuje prihodenie vlastníka a samostatnú úpravu alebo vymazanie ponuky. Vlastník môže aukciu predčasne zrušiť s dôvodom. Výsledkový tok umožňuje posun po odmietnutí alebo expirácii a sprístupňuje meno a overený e-mail oprávnenej dvojici v chránenej časti. |
+| 3–4 | Podmienky účtu 18+ a súkromného predaja sú schválené pravidlá. Ich potvrdenia plánuje Feature 21. Verejný detail je čitateľný bez účtu. Vytvorenie a prihodenie kontrolujú reláciu a profil. Samostatnú serverovú kontrolu overeného e-mailu tieto akcie nevykonávajú. Treba overiť nastavenia Clerk vrátane sociálnej registrácie. |
+| 7 | Databáza počíta 48 hodín od vydania výzvy (`issued_at`), bez ohľadu na otvorenie stránky alebo doručenie e-mailu. Pravidlá aukcií hovoria o vydaní výzvy. Samostatné odmietnutie výsledku predávajúcim s pravdivým dôvodom patrí do Feature 25. |
+| 9–10, 14 | Pravidlá aukcií a zoznam zakázaných predmetov existujú lokálne. Nahlasovací formulár, moderovanie, odôvodnenie, prehodnotenie a auditná história administratívnych zásahov sú plánované. Zrušenie vlastníkom podľa Feature 19 je implementované. Administratívne pozastavenie alebo zrušenie pri technickom výpadku zatiaľ chýba. |
+| 15–16 | Ochrana osobných údajov a Pravidlá cookies sú pracovné stránky. Životný cyklus vymazania účtu pokryje [Feature 23](23-privacy-account-management.md). Automatickú retenciu a čistenie pokryje Feature 24. |
+| 17, 19 | Evidencia aktívneho prijatia podmienok, opätovné prijatie a pravidlá prístupu po zmene verzie patria do Feature 21. Kontaktné adresy sú schválené. Doručiteľnosť a prevádzkový postup ostávajú na overenie. |
+
+### Schválené spresnenia a otvorené úlohy
+
+- Článok 3 odlišuje verejné prezeranie bez registrácie od funkcií vyžadujúcich účet a vek najmenej 18 rokov. Overenie e-mailu vrátane sociálnej registrácie je otvorená úloha Feature 21.
+- Článok 7 viaže začiatok 48-hodinovej lehoty na vydanie výzvy v systéme. Otvorenie stránky ani doručenie e-mailu lehotu nemenia. Odmietnutie výsledku predávajúcim s pravdivým dôvodom zostáva vo Feature 25.
+- Po schválení času sprístupnenia Feature 23 zosúladiť článok 16 a dokument o ochrane osobných údajov so skutočne dostupným postupom vymazania účtu.
+- Pred verejným spustením zabezpečiť schválené minimum podľa [Feature 22](22-reporting-moderation.md) a zosúladiť články 10 a 14 so skutočne dostupnými postupmi.
+
+Kontrola vychádza zo zdrojového kódu, migrácií a projektových rozhodnutí. Produkčné nastavenia Clerk, správanie nasadenej aplikácie a funkčnosť schránok sa v tejto fáze neoverovali.
+
+
+## Stage D.2 – Ochrana osobných údajov
+
+**Stav:** Rozpracované. Slovenský [pracovný návrh v1.0](../legal-drafts/privacy-policy.sk.md) obsahuje všetkých 20 schválených článkov a je neurčený na verejné publikovanie. Kontrola pracovného návrhu prebehla a schválené spresnenia sú zapracované. Právne a technické overenia pred publikovaním zostávajú otvorené.
+
+- Schválené cieľové lehoty sú v [Feature 24](24-data-retention-cleanup.md). Repozitár zatiaľ neobmedzuje verejný detail ani priame verejné URL fotografií po 90 dňoch. Automatické odstraňovanie údajov patrí do Feature 24 a vymazanie účtu cez Clerk do [Feature 23](23-privacy-account-management.md).
+- Pred publikovaním zostávajú otvorené identifikácia prevádzkovateľa, dátum účinnosti, DPA s poskytovateľmi, prenosy mimo EHP, skutočné umiestnenie údajov a záloh a doby uchovávania technických záznamov. Finálne preveriť právne základy spracúvania a úplnosť informácií podľa článkov 13 a 14 GDPR.
+
+### Kontrola všetkých článkov a otvorené overenia
+
+| Článok | Zistenie a prípadný návrh |
+| --- | --- |
+| 1 | Úvod zodpovedá účelu dokumentu. Deklaráciu súladu posúdiť pri finálnej právnej kontrole. |
+| 2 | Doména a kontakt sú schválené. Identifikácia a adresa prevádzkovateľa zostávajú otvorené. |
+| 3 | Zásady minimalizácie a absencia reklamného profilovania zodpovedajú schválenému modelu. Skutočnú prax preveriť pri audite poskytovateľov. |
+| 4 | Clerk zabezpečuje autentifikáciu a profilový tok synchronizuje meno a jazyk. Potvrdenie veku a prijatie podmienok patria do Feature 21, evidencia nahlásení a moderovania do Feature 22. Návrh uvádza povinnú verejnú lokalitu pri nových aukciách a odlišuje ju od adresy bydliska a GPS polohy. Otvorené zostáva odlíšenie plánovaných záznamov od existujúcich a prípadné spresnenie serverového času prijatia ponuky. Rozsah technických údajov zostáva na overenie. |
+| 5 | Zoznam zodpovedá GDPR-004. Skutočné registračné polia Clerk vrátane sociálnej registrácie zostávajú na overenie. |
+| 6 | Účely zodpovedajú schváleným tokom. Pri právnej kontrole priradiť základy ku konkrétnym operáciám, preveriť nevyhnutnosť podľa čl. 6 ods. 1 písm. b), konkrétne zákonné povinnosti a oprávnené záujmy. |
+| 7 | Verejná história používa pseudonymizované označenia. Vlastný avatar vidí prihlásený prihadzujúci. Návrh výslovne uvádza prístup komukoľvek s odkazom aj bez registrácie. Preveriť informovanie o údajoch tretích osôb v používateľskom obsahu. |
+| 8 | Návrh výslovne obmedzuje prístup ku kontaktom na oprávnenú dvojicu v chránenej časti po potvrdení záujmu. Formuláciu o zodpovednosti za ďalšie spracovanie preveriť právne. |
+| 9 | Poskytovatelia a ich účely zodpovedajú GDPR-006. Overiť ich úlohy, DPA, subdodávateľov a skutočný rozsah sprístupnenia. |
+| 10 | Konkrétne krajiny, dátové regióny, umiestnenie záloh a mechanizmy prenosov mimo EHP zostávajú otvorené. Doplniť podľa zmlúv a konfigurácie. |
+| 11 | Lehoty zodpovedajú cieľu Feature 24. Návrh výslovne zahŕňa priame verejné URL fotografií do 90-dňovej hranice a stanovuje obmedzený prístup pri odôvodnenej výnimke. Pred publikovaním zosúladiť znenie s vykonávaným čistením, zrušenými aukciami a skutočnými lehotami záznamov a záloh. |
+| 12 | Interná poznámka označuje úplné spracovanie vymazania za plánované. Pred publikovaním zosúladiť opis so skutočne dostupným postupom. Aplikačný handler `user.deleted` a následné čistenie Supabase a Storage zatiaľ chýbajú. Manuálny kanál zodpovedá schválenému kontaktu pre GDPR. |
+| 13 | Autentifikácia, serverové kontroly a databázové oprávnenia majú oporu v repozitári. Prevádzkové záznamy a postup pri incidente preveriť vo Feature 27. |
+| 14 | Manuálne uplatňovanie práv cez privacy@getqrbid.com zodpovedá GDPR-007. Návrh uvádza najviac jeden mesiac na odpoveď a na oznámenie prípadného predĺženia s dôvodmi. Predĺženie je možné v zákonom odôvodnených prípadoch najviac o ďalšie dva mesiace. |
+| 15 | Uvedený slovenský úrad a doména zodpovedajú oficiálnemu zdroju. Priamy odkaz na oficiálny postup úradu je doplnený. |
+| 16 | Repozitár používa autentifikačné a jazykové mechanizmy s cookies. Inventár nasadených technológií, dobu uchovávania a potrebu súhlasu treba preveriť pred publikovaním. |
+| 17 | Hranica 18+ je zosúladená s článkom 3 podmienok a platí pre funkcie účtu. Aukcie možno s odkazom prezerať bez registrácie a bez tejto vekovej podmienky. Potvrdenie veku a uplatňovanie opatrení zostávajú na preverenie. |
+| 18 | Výsledkové spracovanie automaticky vyhodnocuje ponuky v rámci modelu nezáväzných ponúk. Záver o čl. 22 GDPR ponechať na finálne právne posúdenie. |
+| 19 | Verzia, účinnosť a informovanie o podstatných zmenách zodpovedajú LEGAL-011. Dátum účinnosti a vykonanie informovania zostávajú otvorené. |
+| 20 | Kontakty sú zo schváleného zoznamu. Overiť ich doručiteľnosť a pripravenosť súvisiacich dokumentov pred odkazovaním z verejnej stránky. |
+
+Pri kontrole úplnosti podľa článkov 13 a 14 GDPR preveriť najmä zdroje údajov zo sociálneho prihlásenia a údaje tretích osôb v aukčnom obsahu, povinnosť poskytnúť vyžadované údaje a následky ich neposkytnutia. [GDPR na EUR-Lexe](https://eur-lex.europa.eu/eli/reg/2016/679/oj) · [Konanie o ochrane osobných údajov](https://dataprotection.gov.sk/sk/urad/konanie-ochrane-osobnych-udajov/)

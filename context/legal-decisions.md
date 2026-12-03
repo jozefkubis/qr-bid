@@ -38,9 +38,9 @@ Služby a digitálne produkty zatiaľ nepodporujeme. Formulár zatiaľ nebude vy
 
 ## LEGAL-006 – Prevádzkovateľ a obchodný model
 
-- Aktuálny vývojár je fyzická osoba bez živnosti alebo s.r.o.
-- Počiatočná verzia je bezplatná, bez poplatkov za vytvorenie aukcie, provízií z predaja a platobného systému. Monetizáciu posúdime podľa úspešnosti projektu.
-- Otvorené zostávajú právna forma prevádzkovateľa, oficiálne identifikačné údaje, kontaktné e-mailové adresy a potreba podnikateľského oprávnenia pred verejným spustením. Použijú sa iba potvrdené údaje.
+- QRBid bude od začiatku určený širokej verejnosti. Registrovaní oprávnení používatelia budú môcť vytvárať vlastné aukcie. Aukcie zostávajú dostupné cez odkaz alebo QR kód.
+- Počiatočná služba bude bezplatná, bez reklamy, provízií, predplatného a platobného systému. Prípadná budúca monetizácia je otvorené rozhodnutie.
+- Preferovanou počiatočnou formou prevádzkovateľa je nepodnikajúca fyzická osoba. Právna prípustnosť tejto formy, potreba podnikateľského oprávnenia a oficiálne identifikačné údaje zostávajú otvorené.
 - Bezplatnosť služby automaticky nevylučuje podnikateľské ani iné právne povinnosti.
 
 ## LEGAL-007 – Súkromní predávajúci
@@ -49,7 +49,31 @@ Prvá verejná verzia je určená pre súkromných predávajúcich. Komerčný p
 
 ## LEGAL-008 – Nahlasovanie obsahu
 
-Feature 22 má pridať tlačidlo **Nahlásiť aukciu / Report auction**, formulár aj bez prihlásenia, databázovú evidenciu, e-mailové potvrdenie prijatia a upozornenie prevádzkovateľovi. Nahlásenia sa budú posudzovať manuálne s primeranými možnosťami moderovania obsahu a účtov, bez komplikovaného administrátorského dashboardu a automatickej moderácie. Presné náležitosti treba zosúladiť s aplikovateľnými požiadavkami DSA.
+- [Feature 22](feature-specs/22-reporting-moderation.md) má pridať tlačidlo **Nahlásiť aukciu / Report auction**, formulár aj bez prihlásenia, databázovú evidenciu, potvrdenie prijatia a upozornenie prevádzkovateľovi.
+- Nahlásenia sa posudzujú individuálne a manuálne. Zásahy sa volia primerane závažnosti porušenia. Dotknutý používateľ dostane odôvodnenie a môže požiadať o prehodnotenie.
+- Samotné odmietnutie kúpy alebo predaja či ukončenie rokovania sa nesankcionuje. Administratívne zásahy majú auditnú históriu.
+- Pred verejným spustením musí byť dostupné administrátorské zneprístupnenie alebo odstránenie aukcie, obmedzenie alebo pozastavenie účtu a bezpečné administrátorské zrušenie aukcie pri závažnej technickej chybe.
+- Rozsah zostáva bez komplikovaného administrátorského dashboardu a automatickej moderácie. Presný postup treba zosúladiť s aplikovateľnými požiadavkami DSA.
+
+## LEGAL-009 – Používateľský obsah
+
+- Používateľovi zostávajú práva k obsahu. QRBid získava bezplatné, nevýhradné oprávnenie na uloženie, spracovanie, zobrazovanie a sprístupňovanie v rozsahu potrebnom na poskytovanie služby.
+- QRBid obsah nepredáva tretím stranám. Reklamné využitie vyžaduje samostatný súhlas príslušného nositeľa práv.
+
+## LEGAL-010 – Zodpovednosť a technické výpadky
+
+- QRBid nie je zmluvnou stranou pri predaji a negarantuje jeho uskutočnenie. Zákonná zodpovednosť prevádzkovateľa zostáva zachovaná.
+- Pri závažnej technickej chybe bude možné aukciu pozastaviť alebo zrušiť s uvedením dôvodu a auditným záznamom. Cenové ponuky, ich poradie ani výsledok sa svojvoľne nemenia.
+- Automatické predlžovanie aukcií pri technických výpadkoch zatiaľ neimplementujeme.
+
+## LEGAL-011 – Verziovanie právnych dokumentov
+
+- Každý dokument má vlastnú verziu a dátum účinnosti. Slovenská a anglická verzia sú obsahovo zhodné.
+- Eviduje sa aktívne prijatie podmienok používateľom. Uchovávajú sa historické verzie a záznamy o ich prijatí.
+- O podstatných zmenách sa používatelia informujú vopred a podľa potreby podmienky aktívne prijmú znova.
+- Na evidenciu sa zbytočne nezbierajú IP adresy ani údaje o zariadeniach.
+
+Slovenská [Ochrana osobných údajov v1.0](legal-drafts/privacy-policy.sk.md) je obsahovo schválený pracovný návrh neurčený na verejné publikovanie. Výsledky kontroly všetkých článkov, zapracované schválené spresnenia a otvorené overenia sú vo [Feature 20 Stage D.2](feature-specs/20-legal-information-pages.md#stage-d2--ochrana-osobných-údajov).
 
 ## GDPR-001 – Viditeľnosť údajov
 
@@ -57,13 +81,14 @@ Verejná história zobrazuje pseudonymizované označenie prihadzujúceho, sumu 
 
 ## GDPR-002 – Uchovávanie údajov
 
-- Ukončené a zrušené aukcie sú verejne dostupné 90 dní a ich história je oprávneným účastníkom dostupná 365 dní. Potom sa odstránia nepotrebné údaje a fotografie. Starý QR kód zobrazí informáciu o nedostupnosti aukcie.
-- Primerané výnimky sa týkajú prebiehajúcich rokovaní, sporov a zákonných povinností.
-- Automatické čistenie patrí do Feature 24. Presný začiatok lehôt, rozsah údajov, oprávnenia, spôsob čistenia a výnimky treba právne a technicky preveriť.
+- [Feature 24](feature-specs/24-data-retention-cleanup.md) eviduje úplný schválený súpis cieľových lehôt pre účty, aukcie, fotografie, ponuky, technické a bezpečnostné záznamy, nahlásenia, moderovanie, podporu, GDPR žiadosti, prijatie podmienok a zálohy.
+- Ukončené a zrušené aukcie majú cieľovú verejnú dostupnosť 90 dní a dostupnosť oprávneným účastníkom 365 dní. Po 90 dňoch musí byť obmedzený aj verejný prístup cez priame URL fotografií. Starý QR kód zobrazí informáciu o nedostupnosti aukcie.
+- Výnimky z vymazávania musia mať konkrétny oprávnený dôvod, obmedzený prístup a primeranú dobu uchovávania. Preveriť ich uplatnenie pri rokovaniach, sporoch a zákonných povinnostiach.
+- Lehoty sú schválený cieľový stav. Automatické čistenie, skutočné lehoty technických záznamov a konfigurácia technických záloh zostávajú na implementáciu alebo overenie.
 
 ## GDPR-003 – Vymazanie účtu
 
-Používateľ požiada cez profil alebo e-mail. Po automatickom potvrdení prijatia prevádzkovateľ žiadosť manuálne posúdi a informuje používateľa o vybavení. Nepotrebné údaje sa odstránia z Clerk, Supabase a ďalších relevantných systémov. Podľa okolností sa použije anonymizácia alebo vymazanie. Zachovajú sa iba údaje s právnym opodstatnením ďalšieho spracúvania. Aktívna aukcia sama osebe neodôvodňuje zamietnutie žiadosti. Používateľský tok patrí do Feature 23.
+Schválený plán [Feature 23](feature-specs/23-privacy-account-management.md) umožní používateľovi iniciovať vymazanie účtu cez Clerk. QRBid bezpečne overí a idempotentne spracuje udalosť `user.deleted` s opakovaním pri zlyhaní. Súvisiace údaje v Supabase a Storage vymaže alebo oprávnene anonymizuje pri zachovaní integrity histórie ostatných používateľov a bezpečnom spracovaní aktívnych aukcií a rokovaní. Aktívna aukcia sama osebe neodôvodňuje zamietnutie vymazania. Produkčné sprístupnenie je podmienené spoľahlivým spracovaním celého životného cyklu údajov.
 
 ## GDPR-004 – Minimalizácia údajov
 
@@ -77,23 +102,34 @@ Cieľový rozsah zahŕňa nevyhnutné cookies, Vercel Web Analytics a Vercel Spe
 
 ## GDPR-006 – Externí poskytovatelia
 
-Zachovávame Clerk, Supabase, Vercel, Resend a GitHub. Preferujeme európske dátové regióny. Preveríme DPA, úlohy poskytovateľov, subdodávateľov, dátové regióny, prenosy mimo EÚ/EHP a ich právne zabezpečenie. Produkčné osobné údaje neukladáme do GitHubu.
+Zachovávame Clerk, Supabase, Vercel a GitHub. Zoho Mail slúži na komunikáciu s používateľmi, Resend na transakčné e-maily. Preferujeme európske dátové regióny. Preveríme DPA, úlohy poskytovateľov, subdodávateľov, dátové regióny, prenosy mimo EÚ/EHP a ich právne zabezpečenie. Produkčné osobné údaje neukladáme do GitHubu.
 
 ## GDPR-007 – Práva používateľov
 
-Feature 23 pridá do profilu sekciu **Súkromie a osobné údaje / Privacy & personal data** na podanie žiadosti o export, vymazanie účtu a kontaktovanie prevádzkovateľa. Žiadosti sa spočiatku vybavujú manuálne. Prevádzkovateľ rešpektuje všetky aplikovateľné práva podľa GDPR a zákonné lehoty.
+Ostatné GDPR žiadosti vrátane exportu údajov sa v MVP vybavujú manuálne cez privacy@getqrbid.com. Prevádzkovateľ rešpektuje všetky aplikovateľné práva podľa GDPR a zákonné lehoty. Samostatné vymazanie účtu je plánované podľa GDPR-003.
 
 ## GDPR-008 – Bezpečnosť
 
 Pred verejným spustením sa vykoná bezpečnostný a produkčný audit (Feature 27). Preverí HTTPS, autentifikáciu a autorizáciu, Supabase RLS, serverovú validáciu, transakčné prihadzovanie, ochranu API kľúčov, rate limiting, ochranu pred spamom, ochranu osobných a kontaktných údajov, zálohy a skúšku obnovy, monitoring chýb a zraniteľnosti. Súčasťou je povinné 2FA prevádzkovateľa, evidencia incidentov a postup ich riešenia vrátane prípadnej oznamovacej povinnosti podľa GDPR. Ide o rozsah budúceho auditu a požadované opatrenia.
 
+## Kontaktné adresy
+
+- info@getqrbid.com – všeobecné informácie
+- support@getqrbid.com – používateľská a technická podpora
+- privacy@getqrbid.com – ochrana osobných údajov a GDPR žiadosti
+- legal@getqrbid.com – právne záležitosti
+- report@getqrbid.com – nahlasovanie obsahu a porušení pravidiel
+
+Adresy sú schválené. Doručiteľnosť a vybavovanie správ treba overiť pred publikovaním.
+
 ## Otvorené právne otázky a podmienky verejného spustenia
 
 - Preveriť právny charakter nezáväzných ponúk, pravidlá dobrovoľných dražieb, predaj nehnuteľností, elektronický obchod a ochranu spotrebiteľa.
 - Určiť právnu formu a identifikačné a kontaktné údaje prevádzkovateľa, prípadné podnikateľské oprávnenie a dopady na prevádzku služby.
-- Preveriť GDPR vrátane právnych základov, rozsahu spracúvania, retencie a práv používateľov, aplikovateľnosť a rozsah DSA, cookies a analytiku.
+- Dokončiť kontrolu právnych základov spracúvania a úplnosti informácií podľa článkov 13 a 14 GDPR. Preveriť rozsah spracúvania, retenciu a práva používateľov, aplikovateľnosť a rozsah DSA, cookies a analytiku.
+- Overiť DPA s poskytovateľmi, prenosy mimo EHP, skutočné umiestnenie údajov a záloh a skutočné doby uchovávania technických záznamov.
 - Dokončiť technické preverenia, bezpečnostný a produkčný audit a právnu kontrolu oboch jazykových verzií. Pred spustením potvrdiť, ktoré plánované funkcie a prevádzkové postupy musia byť pripravené, a zosúladiť zverejnené texty so skutočným chovaním služby.
 
 ## Overený stav v repozitári
 
-Feature 15 obsahuje výsledkové výzvy, vzájomný prístup ku kontaktom, pokračovanie ďalším záujemcom a označenie predaja za dokončený. Feature 18 obsahuje pseudonymizovanú históriu a vlastný avatar. Feature 19 zachováva aukciu, fotografie a históriu po zrušení. Verejný detail a verejné URL fotografií zatiaľ nemajú plánovanú 90-dňovú hranicu. Kód registrácie deleguje polia na Clerk a konfigurácia hostovanej inštancie vyžaduje samostatné overenie. Feature 20–27 sú plánované. Toto je kontrola zdrojových súborov, stav produkcie sa posudzuje samostatne.
+Feature 15 obsahuje výsledkové výzvy, vzájomný prístup ku kontaktom, pokračovanie ďalším záujemcom a označenie predaja za dokončený. Feature 18 obsahuje pseudonymizovanú históriu a vlastný avatar. Feature 19 zachováva aukciu, fotografie a históriu po zrušení. Verejný detail a verejné URL fotografií zatiaľ nemajú plánovanú 90-dňovú hranicu. Kód registrácie deleguje polia na Clerk a konfigurácia hostovanej inštancie vyžaduje samostatné overenie. Feature 20 Stage A–C sú implementované pre lokálne testovanie podľa [špecifikácie](feature-specs/20-legal-information-pages.md). Stage D.1 je rozpracovaná a má [obsahovo schválený slovenský pracovný návrh](legal-drafts/terms-of-use.sk.md). Feature 21–27 zostávajú plánované. Toto je kontrola zdrojových súborov, stav produkcie sa posudzuje samostatne.
