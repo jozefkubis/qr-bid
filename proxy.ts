@@ -35,7 +35,7 @@ export default clerkMiddleware(async (auth, request) => {
 
   if (hasLocalePrefix(request.nextUrl.pathname)) {
     const privateRoute = request.nextUrl.pathname.match(
-      /^\/(en|sk)\/(?:auctions\/new|my-auctions(?:\/[^/]+(?:\/share)?)?|my-bids)\/?$/,
+      /^\/(en|sk)\/(?:my-auctions(?:\/[^/]+(?:\/share)?)?|my-bids)\/?$/,
     );
     if (privateRoute) {
       const signInUrl = new URL(`/${privateRoute[1]}/sign-in`, request.url);

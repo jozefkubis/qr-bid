@@ -2,6 +2,7 @@ import "server-only";
 
 import { auth } from "@clerk/nextjs/server";
 import { currentSupabaseClient, type OwnedAuction } from "@/lib/supabase/auctions";
+import { getAuctionCreationAccess } from "@/lib/supabase/early-access";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 export { getAuctionPhotoUrl } from "@/lib/supabase/public-storage";
 
@@ -34,13 +35,14 @@ async function removeUnreferencedObjects(bucket: ReturnType<typeof auctionPhotoB
 }
 
 async function changePhotoReferences(auctionId: string, addPaths: string[], removePath: string | null) {
-  const { userId } = await auth();
+  const { userId, sessionClaims } = await auth();
   if (!userId) return false;
   const { data, error } = await createSupabaseAdminClient().rpc("change_owned_auction_photos", {
     p_auction_id: auctionId,
     p_owner_sub: userId,
     p_add_paths: addPaths,
     p_remove_path: removePath,
+    p_clerk_issuer: sessionClaims?.iss ?? null,
   });
   if (error) throw error;
   return data;
@@ -48,6 +50,7 @@ async function changePhotoReferences(auctionId: string, addPaths: string[], remo
 
 export async function uploadAuctionPhotos(auction: OwnedAuction, files: File[]) {
   if (files.length === 0) return true;
+  if ((await getAuctionCreationAccess()) !== "allowed") return false;
   const validation = validateAuctionPhotos(files);
   if (validation) throw new Error(`Invalid auction photos: ${validation}`);
   const legacyClient = auction.supportsCancellation ? null : await currentSupabaseClient();

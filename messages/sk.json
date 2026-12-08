@@ -863,6 +863,11 @@
       }
     }
   },
+  "EarlyAccess": {
+    "title": "Vytváranie aukcií sprístupníme neskôr",
+    "description": "QRBid je v skorom prístupe. Aukcie si už môžete pozrieť cez zdieľaný odkaz a po prihlásení môžete prihadzovať.",
+    "learnMore": "Ako to funguje"
+  },
   "AuctionForm": {
     "active": {
       "formLabel": "Vytvorenie aukcie",

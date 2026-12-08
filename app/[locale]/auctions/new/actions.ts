@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import type { CreateAuctionState } from "@/lib/auction-form-state";
 import { createAuction, deleteCurrentUserAuction } from "@/lib/supabase/auctions";
 import { removeAuctionPhotoObjects, uploadAuctionPhotos, validateAuctionPhotos } from "@/lib/supabase/auction-photos";
+import { getAuctionCreationAccess } from "@/lib/supabase/early-access";
 
 const maxMinorAmount = BigInt(Number.MAX_SAFE_INTEGER);
 
@@ -26,6 +27,9 @@ export async function createAuctionAction(
   _previousState: CreateAuctionState,
   formData: FormData,
 ): Promise<CreateAuctionState> {
+  const safeLocale = locale === "sk" ? "sk" : "en";
+  if ((await getAuctionCreationAccess()) !== "allowed") redirect(`/${safeLocale}/auctions/new`);
+
   const title = text(formData, "title");
   const description = text(formData, "description");
   const location = text(formData, "location");
@@ -74,7 +78,6 @@ export async function createAuctionAction(
     return { formError: "save" };
   }
 
-  const safeLocale = locale === "sk" ? "sk" : "en";
   revalidatePath(`/${safeLocale}/my-auctions`);
   redirect(`/${safeLocale}/my-auctions/${auctionId}/share?published=1`);
 }
