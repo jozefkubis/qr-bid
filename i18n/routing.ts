@@ -9,3 +9,5 @@ export const routing = defineRouting({
 });
 
 export type AppLocale = (typeof routing.locales)[number];
+
+export const slovakPilotInformationPages = ["terms", "privacy", "contact"] as const;

@@ -1,4 +1,5 @@
 import "server-only";
+import { slovakPilotInformationPages } from "@/i18n/routing";
 
 export const informationPageGroups = {
   product: ["how-it-works", "faq", "auction-rules", "contact"],
@@ -17,7 +18,7 @@ export function isInformationPreviewPage(value: string): value is InformationPag
 }
 
 // Publish links together with their approved, localized static routes.
-const publishedInformationPages: readonly InformationPage[] = [];
+const publishedInformationPages: readonly InformationPage[] = ["how-it-works"];
 
 export const showInformationPreviews = process.env.NODE_ENV === "development";
 
@@ -25,6 +26,12 @@ export function isInformationPagePublished(page: InformationPage) {
   return publishedInformationPages.includes(page);
 }
 
-export function hasInformationPageLink(page: InformationPage) {
-  return isInformationPagePublished(page) || (showInformationPreviews && completedInformationPages.includes(page));
+export function isSlovakPilotInformationPage(page: string) {
+  return slovakPilotInformationPages.some((slug) => slug === page);
+}
+
+export function hasInformationPageLink(page: InformationPage, locale?: string) {
+  return isInformationPagePublished(page) ||
+    (locale === "sk" && isSlovakPilotInformationPage(page)) ||
+    (showInformationPreviews && completedInformationPages.includes(page));
 }

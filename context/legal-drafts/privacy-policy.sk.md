@@ -1,7 +1,7 @@
 # Ochrana osobných údajov QRBid
 
 > Obsahovo schválený pracovný návrh pre Feature 20 – Stage D.2. Dokument zatiaľ nie je určený na verejné publikovanie.
-> Úplné spracovanie vymazania účtu (Feature 23) a automatické čistenie údajov (Feature 24) sú plánované. Pred publikovaním treba znenie zosúladiť so skutočnou funkcionalitou.
+> Články o uchovávaní údajov a vymazaní účtu opisujú dostupný postup v pilote. Prevádzkové lehoty, zálohy a zmluvné nastavenia poskytovateľov treba potvrdiť pred zverejnením.
 
 **Verzia:** 1.0
 **Dátum účinnosti:** Bude doplnený pred publikovaním.
@@ -16,10 +16,9 @@ Osobné údaje spracúvame v súlade s nariadením Európskeho parlamentu a Rady
 
 ## 2. Prevádzkovateľ osobných údajov
 
-Prevádzkovateľom osobných údajov spracúvaných prostredníctvom platformy QRBid je:
+Prevádzkovateľom osobných údajov spracúvaných prostredníctvom platformy QRBid je fyzická osoba:
 
-- Meno a priezvisko: [doplniť]
-- Adresa: [doplniť]
+- Meno a priezvisko: Jozef Kubis
 - Platforma: getqrbid.com
 - Kontakt pre ochranu osobných údajov: privacy@getqrbid.com
 
@@ -47,7 +46,6 @@ Pri vytvorení a používaní používateľského účtu môžeme spracúvať:
 - profilovú fotografiu, ak je dostupná,
 - jedinečný identifikátor používateľského účtu,
 - údaje potrebné na autentifikáciu,
-- informáciu o potvrdení požadovaného minimálneho veku,
 - preferovaný jazyk platformy.
 
 Autentifikáciu používateľov zabezpečuje externý poskytovateľ Clerk.
@@ -100,9 +98,7 @@ Spracúvame tiež údaje súvisiace s:
 - komunikáciou s používateľskou podporou,
 - nahlasovaním obsahu,
 - vybavovaním sťažností,
-- moderovaním platformy,
-- uplatňovaním práv dotknutých osôb,
-- evidenciou prijatia podmienok používania.
+- uplatňovaním práv dotknutých osôb.
 
 ## 5. Údaje, ktoré štandardne nevyžadujeme
 
@@ -200,13 +196,11 @@ QRBid nezodpovedá za nezávislé spracovanie údajov účastníkmi mimo platfor
 
 Na zabezpečenie fungovania platformy využívame externých poskytovateľov technických služieb.
 
-| Poskytovateľ | Účel využitia |
-|---|---|
-| Clerk | Autentifikácia a správa používateľských účtov |
-| Supabase | Databáza, ukladanie súborov a aktualizácie údajov v reálnom čase |
-| Vercel | Hosting a technická prevádzka aplikácie |
-| Resend | Doručovanie transakčných e-mailov |
-| Zoho Mail | Komunikácia s používateľmi a vybavovanie žiadostí |
+- Clerk – autentifikácia a správa používateľských účtov
+- Supabase – databáza, ukladanie súborov a aktualizácie údajov v reálnom čase
+- Vercel – hosting a technická prevádzka aplikácie
+- Resend – doručovanie transakčných e-mailov
+- Zoho Mail – komunikácia s používateľmi a vybavovanie žiadostí
 
 Externým poskytovateľom sprístupňujeme údaje v rozsahu potrebnom na poskytovanie príslušných služieb.
 
@@ -226,57 +220,17 @@ Informácie o príslušných zárukách a možnosti získať ich kópiu možno v
 
 ## 11. Doba uchovávania osobných údajov
 
-Osobné údaje uchovávame iba počas obdobia potrebného na splnenie príslušného účelu spracovania.
+QRBid uchováva údaje účtu, aukcie a cenových ponúk na prevádzku aukcie, sprístupnenie jej výsledku a vybavovanie súvisiacich žiadostí.
 
-Štandardné doby uchovávania:
+Ukončenie aukcie samo osebe neodstráni údaje aukcie ani jej históriu. Detail ukončenej aukcie a jej fotografie zostávajú dostupné cez zdieľané odkazy. Pilot nemá časové obmedzenie verejnej dostupnosti týchto odkazov ani automatické čistenie údajov po stanovenej lehote.
 
-| Typ údajov | Doba uchovávania |
-|---|---|
-| Používateľský účet | Počas existencie účtu |
-| Verejná dostupnosť ukončenej aukcie | 90 dní od ukončenia |
-| Dostupnosť ukončenej aukcie oprávneným účastníkom | 365 dní od ukončenia |
-| História cenových ponúk | 365 dní od ukončenia aukcie |
-| Fotografie predmetov | Najviac 365 dní od ukončenia aukcie |
-| Bežné technické záznamy | 30 dní |
-| Bezpečnostné záznamy | 90 dní |
-| Nahlásenia obsahu | 365 dní od vybavenia |
-| História moderovania | 365 dní od zásahu |
-| Komunikácia s podporou | 365 dní od vybavenia |
-| Záznamy o vybavení GDPR žiadostí | 3 roky od vybavenia |
-| Evidencia prijatia podmienok používania | Počas existencie účtu a 3 roky po jeho zrušení |
-| Technické zálohy | [Doplniť podľa overenej konfigurácie poskytovateľov] |
-
-Hranica 90 dní od ukončenia aukcie sa vzťahuje aj na verejný prístup k fotografiám cez priame URL adresy.
-
-Po uplynutí príslušnej doby sú osobné údaje odstránené alebo nezvratne anonymizované, pokiaľ neexistuje oprávnený dôvod na ich ďalšie uchovávanie.
-
-Dlhšie uchovávanie môže byť potrebné najmä pri:
-
-- právnom spore,
-- vyšetrovaní podvodu,
-- bezpečnostnom incidente,
-- plnení zákonnej povinnosti,
-- preukazovaní alebo obhajovaní právnych nárokov.
-
-Takéto uchovávanie vyžaduje konkrétny oprávnený dôvod a je obmedzené na nevyhnutný rozsah a primerané obdobie. Prístup k takto uchovávaným údajom je obmedzený.
+Doby uchovávania technických záznamov, e-mailovej komunikácie a záloh závisia od použitej služby a jej nastavení. Otázky o uchovávaní údajov môžete poslať na [privacy@getqrbid.com](mailto:privacy@getqrbid.com).
 
 ## 12. Vymazanie používateľského účtu
 
-Používateľ môže iniciovať vymazanie svojho účtu prostredníctvom nastavení používateľského profilu.
+O vymazanie účtu alebo osobných údajov požiadajte e-mailom na [privacy@getqrbid.com](mailto:privacy@getqrbid.com). Žiadosť sa vybavuje manuálne s prihliadnutím na údaje účtu, súvisiace aukcie a ponuky.
 
-O vymazanie účtu môže požiadať aj prostredníctvom privacy@getqrbid.com.
-
-Pri spracovaní vymazania účtu zabezpečujeme najmä:
-
-- odstránenie autentifikačného účtu,
-- odstránenie nepotrebných profilových údajov,
-- spracovanie aktívnych aukcií a rozpracovaných rokovaní,
-- odstránenie alebo anonymizáciu súvisiacich údajov,
-- odstránenie nepotrebných súborov a fotografií.
-
-Niektoré údaje môžu byť naďalej uchovávané, ak je to nevyhnutné na splnenie zákonnej povinnosti, ochranu právnych nárokov alebo na iný oprávnený účel.
-
-Pri uchovávaní histórie aukcií a cenových ponúk dbáme na ochranu súkromia používateľa a zachovanie oprávnených záujmov ostatných účastníkov.
+Pilot nemá automatické prepojenie vymazania prihlasovacieho účtu s odstránením údajov aukcií, ponúk a fotografií. Pri vybavovaní žiadosti sa posúdi, ktoré údaje možno vymazať a ktoré je potrebné ďalej uchovávať, napríklad pre zákonnú povinnosť alebo ochranu právnych nárokov.
 
 Vymazanie účtu nemá automaticky vplyv na dohody alebo zmluvy, ktoré používateľ uzatvoril mimo platformy.
 
@@ -343,7 +297,7 @@ Právo obrátiť sa na dozorný orgán nie je podmienené predchádzajúcim kont
 
 QRBid používa cookies a podobné technológie potrebné najmä na autentifikáciu, zabezpečenie a technické fungovanie platformy.
 
-Podrobné informácie o používaných technológiách, ich účeloch a dobách uchovávania sú uvedené v samostatnom dokumente Pravidlá cookies.
+Jazykovú voľbu si QRBid môže zapamätať pomocou cookies.
 
 QRBid v aktuálnej verzii nepoužíva reklamné sledovanie používateľov.
 
@@ -384,13 +338,3 @@ Ak si nové spracovanie vyžaduje súhlas, bude získaný samostatne.
 V prípade otázok týkajúcich sa ochrany osobných údajov alebo uplatňovania vašich práv nás môžete kontaktovať:
 
 - **privacy@getqrbid.com** – ochrana osobných údajov
-- **support@getqrbid.com** – používateľská podpora
-- **legal@getqrbid.com** – právne záležitosti
-- **info@getqrbid.com** – všeobecné informácie
-
-Súvisiace dokumenty:
-
-- Podmienky používania
-- Pravidlá cookies
-- Pravidlá aukcií
-- Zoznam zakázaných predmetov

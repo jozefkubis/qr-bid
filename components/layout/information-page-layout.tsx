@@ -1,4 +1,4 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Link } from "@/i18n/navigation";
@@ -23,8 +23,8 @@ export async function InformationPageLayout({
   version,
   relatedPages = [],
 }: InformationPageLayoutProps) {
-  const [t, format] = await Promise.all([getTranslations("Information"), getFormatter()]);
-  const availableRelatedPages = relatedPages.filter(hasInformationPageLink);
+  const [locale, t, format] = await Promise.all([getLocale(), getTranslations("Information"), getFormatter()]);
+  const availableRelatedPages = relatedPages.filter((page) => hasInformationPageLink(page, locale));
 
   return (
     <>

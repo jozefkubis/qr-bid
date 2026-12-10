@@ -15,6 +15,8 @@ Riadiaci dokument je [Právne a produktové rozhodnutia](../legal-decisions.md).
 
 ### Stage A a postupné sprístupnenie
 
+Pre pilot sú v lokálnom produkčnom builde dostupné slovenské trasy `/sk/terms`, `/sk/privacy` a `/sk/contact` cez existujúcu informačnú trasu. Právne stránky sa vykresľujú zo slovenských pracovných návrhov a slovenská pätička odkazuje na všetky tri stránky. Adresa bydliska a účinnosť ostávajú otvorené pred zverejnením.
+
 - `InformationPageLayout` používa hlavičku z lokalizovaného layoutu a vykresľuje jednu spoločnú pätičku. Podporuje voliteľný podnadpis, dátum účinnosti, verziu a zoznam dostupných súvisiacich stránok.
 - Povolené slugy a skupiny pätičky sú v `lib/information-pages.ts`. Lokálne `npm run dev` otvára dokončené testovacie stránky a priamy prístup k štyrom pracovným ukážkam Stage D v SK aj EN. Pätička v lokálnom vývoji odkazuje na štyri stránky Stage B a C. Pracovné ukážky majú `noindex` a v produkčnom builde vracajú 404.
 - Po schválení konkrétnej stránky vytvoriť jej statickú trasu pod `app/[locale]/` so schváleným SK a EN obsahom. Statická trasa má prednosť pred dynamickou ukážkou. Pri schválení verejného sprístupnenia pridať slug medzi publikované odkazy. Overiť obe verzie a prepojenia v produkčnom builde pred nasadením. Právne dokumenty doplniť o schválenú verziu a dátum účinnosti.
@@ -30,7 +32,7 @@ Riadiaci dokument je [Právne a produktové rozhodnutia](../legal-decisions.md).
 
 - Obe statické trasy používajú `InformationPageLayout` s predvolenou šírkou a lokalizovanými metaúdajmi. Produktovo schválené pracovné znenie je v katalógoch pod `Information.AuctionRules` a `Information.ProhibitedItems`.
 - Pravidlá majú 14 číslovaných sekcií a natívny obsah s rovnakými kotvami v oboch jazykoch. Zoznam predmetov rozlišuje povolené, zakázané a nepodporované položky nadpisom, ikonou a akcentom Terra. Verzia a účinnosť zostávajú nevyplnené do schválenia.
-- Prepojenia medzi štyrmi dokončenými stránkami sa zobrazujú podľa dostupnosti. Odkazy na Podmienky používania a Kontakt sa zobrazia po sprístupnení cieľovej stránky. `publishedInformationPages` ostáva prázdny, priame produkčné URL vracajú 404.
+- Prepojenia medzi dokončenými stránkami sa zobrazujú podľa dostupnosti. V lokálnom kóde je pre pilot v zozname `publishedInformationPages` iba návod Ako to funguje (SK a EN). Odkaz sa zobrazuje aj v pätičke detailu reálnej aukcie. Odkazy na Podmienky používania a Kontakt sa zobrazia po sprístupnení cieľovej stránky.
 - Kontrola zdrojového kódu potvrdila pevný termín, minimálne navýšenie, zákaz vlastného prihodenia, blokovanie úprav vrátane fotografií po prvej ponuke, zrušenie, výsledkové poradie, 48-hodinovú lehotu od vydania, chránené kontakty, pokračovanie po odstúpení a evidenciu dokončenia. Pred publikovaním odporúčame spresniť, že doplnenie informácií sa týka aktívnej aukcie. Funkčný kontakt podpory a právne posúdenie zostávajú otvorené. Samostatné odmietnutie výsledku predávajúcim patrí do Feature 25.
 
 ## Trasy a obsah
@@ -64,7 +66,7 @@ Tabuľka uvádza logické cesty. Existujúci next-intl používa povinný prefix
 
 ## Stage D.1 – Podmienky používania
 
-**Stav:** Rozpracované. Slovenský [pracovný návrh v1.0](../legal-drafts/terms-of-use.sk.md) je obsahovo schválený a zatiaľ neurčený na verejné publikovanie. Meno, adresa prevádzkovateľa a dátum účinnosti zostávajú otvorené. Obsahovo zhodná anglická verzia je budúca úloha. Pravidlá verziovania a prijatia upravuje [LEGAL-011](../legal-decisions.md#legal-011--verziovanie-právnych-dokumentov). Kontaktná stránka má vychádzať zo [schválených adries](../legal-decisions.md#kontaktné-adresy).
+**Stav:** Rozpracované. Slovenský [pracovný návrh v1.0](../legal-drafts/terms-of-use.sk.md) je obsahovo schválený a zatiaľ neurčený na verejné publikovanie. V návrhu je uvedený Jozef Kubis ako fyzická osoba. Adresa prevádzkovateľa a dátum účinnosti zostávajú otvorené. Obsahovo zhodná anglická verzia je budúca úloha. Pravidlá verziovania a prijatia upravuje [LEGAL-011](../legal-decisions.md#legal-011--verziovanie-právnych-dokumentov). Kontaktná stránka má vychádzať zo [schválených adries](../legal-decisions.md#kontaktné-adresy).
 
 ### Kontrola oproti pravidlám a repozitáru
 
@@ -99,7 +101,7 @@ Kontrola vychádza zo zdrojového kódu, migrácií a projektových rozhodnutí.
 | Článok | Zistenie a prípadný návrh |
 | --- | --- |
 | 1 | Úvod zodpovedá účelu dokumentu. Deklaráciu súladu posúdiť pri finálnej právnej kontrole. |
-| 2 | Doména a kontakt sú schválené. Identifikácia a adresa prevádzkovateľa zostávajú otvorené. |
+| 2 | Doména a kontakt sú schválené. Doplnené meno Jozef Kubis a postavenie fyzickej osoby. Adresa prevádzkovateľa zostáva otvorená. |
 | 3 | Zásady minimalizácie a absencia reklamného profilovania zodpovedajú schválenému modelu. Skutočnú prax preveriť pri audite poskytovateľov. |
 | 4 | Clerk zabezpečuje autentifikáciu a profilový tok synchronizuje meno a jazyk. Potvrdenie veku a prijatie podmienok patria do Feature 21, evidencia nahlásení a moderovania do Feature 22. Návrh uvádza povinnú verejnú lokalitu pri nových aukciách a odlišuje ju od adresy bydliska a GPS polohy. Otvorené zostáva odlíšenie plánovaných záznamov od existujúcich a prípadné spresnenie serverového času prijatia ponuky. Rozsah technických údajov zostáva na overenie. |
 | 5 | Zoznam zodpovedá GDPR-004. Skutočné registračné polia Clerk vrátane sociálnej registrácie zostávajú na overenie. |
@@ -108,8 +110,8 @@ Kontrola vychádza zo zdrojového kódu, migrácií a projektových rozhodnutí.
 | 8 | Návrh výslovne obmedzuje prístup ku kontaktom na oprávnenú dvojicu v chránenej časti po potvrdení záujmu. Formuláciu o zodpovednosti za ďalšie spracovanie preveriť právne. |
 | 9 | Poskytovatelia a ich účely zodpovedajú GDPR-006. Overiť ich úlohy, DPA, subdodávateľov a skutočný rozsah sprístupnenia. |
 | 10 | Konkrétne krajiny, dátové regióny, umiestnenie záloh a mechanizmy prenosov mimo EHP zostávajú otvorené. Doplniť podľa zmlúv a konfigurácie. |
-| 11 | Lehoty zodpovedajú cieľu Feature 24. Návrh výslovne zahŕňa priame verejné URL fotografií do 90-dňovej hranice a stanovuje obmedzený prístup pri odôvodnenej výnimke. Pred publikovaním zosúladiť znenie s vykonávaným čistením, zrušenými aukciami a skutočnými lehotami záznamov a záloh. |
-| 12 | Interná poznámka označuje úplné spracovanie vymazania za plánované. Pred publikovaním zosúladiť opis so skutočne dostupným postupom. Aplikačný handler `user.deleted` a následné čistenie Supabase a Storage zatiaľ chýbajú. Manuálny kanál zodpovedá schválenému kontaktu pre GDPR. |
+| 11 | Pilot neuplatňuje plánované lehoty Feature 24. Ukončený detail a priame URL fotografií zostávajú dostupné. Overiť skutočné lehoty technických záznamov, komunikácie a záloh. |
+| 12 | Pilot uvádza manuálnu žiadosť cez privacy@getqrbid.com. Aplikačný handler `user.deleted` a automatické čistenie Supabase a Storage zatiaľ chýbajú. |
 | 13 | Autentifikácia, serverové kontroly a databázové oprávnenia majú oporu v repozitári. Prevádzkové záznamy a postup pri incidente preveriť vo Feature 27. |
 | 14 | Manuálne uplatňovanie práv cez privacy@getqrbid.com zodpovedá GDPR-007. Návrh uvádza najviac jeden mesiac na odpoveď a na oznámenie prípadného predĺženia s dôvodmi. Predĺženie je možné v zákonom odôvodnených prípadoch najviac o ďalšie dva mesiace. |
 | 15 | Uvedený slovenský úrad a doména zodpovedajú oficiálnemu zdroju. Priamy odkaz na oficiálny postup úradu je doplnený. |

@@ -2,7 +2,7 @@ begin;
 select plan(27);
 
 insert into public.profiles (id, clerk_user_id) values
-  ('19000000-0000-4000-8000-000000000001', 'f19-owner'),
+  ('19000000-0000-4000-8000-000000000001', 'user_F19Owner'),
   ('19000000-0000-4000-8000-000000000002', 'f19-bidder');
 
 insert into public.auctions (id, owner_id, title, location, starting_price_minor, min_increment_minor, starts_at, ends_at)
@@ -23,7 +23,7 @@ insert into public.auction_photos (auction_id, storage_path, sort_order) values
   ('19000000-0000-4000-8000-000000000011', '19000000-0000-4000-8000-000000000011/00000000-0000-4000-8000-000000000001.jpg', 0);
 
 select ok(not has_function_privilege('anon', 'public.cancel_owned_auction(uuid,text)', 'execute'), 'anonymous execution is denied');
-select ok(not has_function_privilege('authenticated', 'public.change_owned_auction_photos(uuid,text,text[],text)', 'execute'), 'photo mutation requires the server role');
+select ok(not has_function_privilege('authenticated', 'public.change_owned_auction_photos(uuid,text,text[],text,text)', 'execute'), 'photo mutation requires the server role');
 select ok(not has_column_privilege('authenticated', 'public.auctions', 'cancelled_at', 'insert'), 'client cannot insert a cancellation');
 select ok(not has_column_privilege('authenticated', 'public.auctions', 'cancellation_reason', 'update'), 'client cannot update a cancellation');
 
@@ -32,7 +32,7 @@ set local "request.jwt.claims" = '{"sub":"f19-bidder"}';
 select is(public.cancel_owned_auction('19000000-0000-4000-8000-000000000011', 'Not mine'), 'unavailable', 'other account cannot cancel');
 select is((select status from public.place_bid('19000000-0000-4000-8000-000000000011', 1000, '19000000-0000-4000-8000-000000000021')), 'accepted', 'bid accepted before cancellation');
 
-set local "request.jwt.claims" = '{"sub":"f19-owner"}';
+set local "request.jwt.claims" = '{"sub":"user_F19Owner"}';
 select is(public.cancel_owned_auction('19000000-0000-4000-8000-000000000012', E' \t\n'), 'invalid_reason', 'whitespace reason is rejected');
 select is(public.cancel_owned_auction('19000000-0000-4000-8000-000000000012', repeat('a', 501)), 'invalid_reason', 'too long reason is rejected');
 select is(public.cancel_owned_auction('19000000-0000-4000-8000-000000000013', 'Too late'), 'unavailable', 'scheduled end already passed');
@@ -56,9 +56,13 @@ select is((select bid_history -> 0 ->> 'bidder_number' from public.get_public_au
 select is((select cardinality(photo_paths) from public.get_public_auction('19000000-0000-4000-8000-000000000011')), 1, 'public photo reference retained');
 reset role;
 
+insert into private.auction_creation_config (mode, clerk_issuer)
+values ('open', 'https://feature19.clerk.accounts.dev')
+on conflict (singleton) do update set mode = excluded.mode, clerk_issuer = excluded.clerk_issuer;
+
 set local role service_role;
-select is(public.change_owned_auction_photos('19000000-0000-4000-8000-000000000011', 'f19-owner', '{}', '19000000-0000-4000-8000-000000000011/00000000-0000-4000-8000-000000000001.jpg'), false, 'removed photo would still be referenced by the cancelled auction');
-select is(public.change_owned_auction_photos('19000000-0000-4000-8000-000000000012', 'f19-owner', array['19000000-0000-4000-8000-000000000012/00000000-0000-4000-8000-000000000001.jpg'], null), false, 'cancelled auction cannot publish a new photo');
+select is(public.change_owned_auction_photos('19000000-0000-4000-8000-000000000011', 'user_F19Owner', '{}', '19000000-0000-4000-8000-000000000011/00000000-0000-4000-8000-000000000001.jpg', null), false, 'removed photo would still be referenced by the cancelled auction');
+select is(public.change_owned_auction_photos('19000000-0000-4000-8000-000000000012', 'user_F19Owner', array['19000000-0000-4000-8000-000000000012/00000000-0000-4000-8000-000000000001.jpg'], null, 'https://feature19.clerk.accounts.dev'), false, 'cancelled auction cannot publish a new photo');
 reset role;
 
 select is(private.start_auction_finalization('19000000-0000-4000-8000-000000000014'), 'cancelled', 'direct finalization still rejects a past cancellation');

@@ -116,6 +116,7 @@ export type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      get_auction_creation_access: { Args: Record<never, never>; Returns: string };
       cancel_owned_auction: {
         Args: { p_auction_id: string; p_reason: string };
         Returns: string;
@@ -126,6 +127,7 @@ export type Database = {
           p_owner_sub: string;
           p_add_paths: string[];
           p_remove_path: string | null;
+          p_clerk_issuer: string | null;
         };
         Returns: boolean;
       };

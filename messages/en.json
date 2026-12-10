@@ -863,6 +863,11 @@
       }
     }
   },
+  "EarlyAccess": {
+    "title": "Auction creation will open later",
+    "description": "QRBid is in early access. You can already view auctions through a shared link and place bids after signing in.",
+    "learnMore": "How it works"
+  },
   "AuctionForm": {
     "active": {
       "formLabel": "Create an auction",

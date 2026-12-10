@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { AuctionDetail } from "@/components/auctions/auction-detail";
 import { AuctionRealtimeRefresh } from "@/components/auctions/auction-realtime-refresh";
 import { RealAuctionDetail } from "@/components/auctions/real-auction-detail";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { routing } from "@/i18n/routing";
 import {
   currentUserOwnsAuction,
@@ -33,18 +34,21 @@ export default async function PublicAuctionPage({ params }: PageProps<"/[locale]
   const user = ownBidderNumber !== null ? await currentUser() : null;
 
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
-      <AuctionRealtimeRefresh auctionId={id}>
-        <RealAuctionDetail
-          auction={auction}
-          avatarUrl={user?.hasImage ? user.imageUrl : null}
-          bidAction={placeBidAction.bind(null, locale, id)}
-          isOwner={isOwner}
-          locale={locale}
-          ownBidderNumber={ownBidderNumber}
-          signedIn={Boolean(userId)}
-        />
-      </AuctionRealtimeRefresh>
-    </main>
+    <>
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+        <AuctionRealtimeRefresh auctionId={id}>
+          <RealAuctionDetail
+            auction={auction}
+            avatarUrl={user?.hasImage ? user.imageUrl : null}
+            bidAction={placeBidAction.bind(null, locale, id)}
+            isOwner={isOwner}
+            locale={locale}
+            ownBidderNumber={ownBidderNumber}
+            signedIn={Boolean(userId)}
+          />
+        </AuctionRealtimeRefresh>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
