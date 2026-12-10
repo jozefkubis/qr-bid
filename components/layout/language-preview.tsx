@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { useRef, useTransition } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import type { AppLocale } from "@/i18n/routing";
+import { slovakPilotInformationPages, type AppLocale } from "@/i18n/routing";
 import { saveLocalePreference } from "@/lib/locale-preference";
 
 const locales: AppLocale[] = ["en", "sk"];
@@ -29,7 +29,9 @@ export function LanguagePreview({ compact = false, variant }: LanguagePreviewPro
     if (pathname === "/auctions/new" && !window.confirm(t("formWarning"))) return;
 
     const query = searchParams.toString();
-    const destination = `${pathname}${query ? `?${query}` : ""}${window.location.hash}`;
+    const destination = nextLocale === "en" && slovakPilotInformationPages.some((page) => pathname === `/${page}`)
+      ? "/"
+      : `${pathname}${query ? `?${query}` : ""}${window.location.hash}`;
     startTransition(async () => {
       await saveLocalePreference(nextLocale);
       router.replace(destination, { locale: nextLocale });

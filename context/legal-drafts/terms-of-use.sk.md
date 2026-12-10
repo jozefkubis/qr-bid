@@ -9,11 +9,10 @@
 
 QRBid je internetová platforma dostupná prostredníctvom domény getqrbid.com.
 
-Prevádzkovateľ:
-- Meno a priezvisko: [doplniť]
-- Adresa: [doplniť]
-- Všeobecný kontakt: info@getqrbid.com
-- Právne záležitosti: legal@getqrbid.com
+Prevádzkovateľ je fyzická osoba:
+- Meno a priezvisko: Jozef Kubis
+
+Kontakty podľa účelu sú uvedené v článku 19.
 
 Tieto podmienky upravujú pravidlá používania platformy QRBid a vzťah medzi jej prevádzkovateľom a používateľmi.
 
@@ -31,7 +30,7 @@ Odoslaním cenovej ponuky, ukončením aukcie ani potvrdením záujmu nevzniká 
 
 ## 3. Podmienky používania
 
-Aukcie dostupné prostredníctvom odkazu možno prezerať bez registrácie. Vytváranie aukcií, odosielanie cenových ponúk a ďalšie funkcie vyžadujúce používateľský účet sú určené osobám, ktoré:
+Aukcie dostupné prostredníctvom odkazu možno prezerať bez registrácie. Vytváranie aukcií je počas pilota Early Access vyhradené povolenému účtu. Odosielanie cenových ponúk a ďalšie funkcie vyžadujúce používateľský účet sú určené osobám, ktoré:
 
 - dosiahli vek najmenej 18 rokov,
 - majú spôsobilosť na príslušné právne úkony,
@@ -125,7 +124,7 @@ Podrobnejšie informácie obsahujú Pravidlá aukcií a Zoznam zakázaných pred
 
 ## 10. Nahlasovanie a moderovanie
 
-Používatelia aj osoby bez používateľského účtu môžu nahlásiť podozrivý, nezákonný alebo zakázaný obsah prostredníctvom dostupného mechanizmu nahlasovania alebo e-mailovej adresy report@getqrbid.com.
+Používatelia aj osoby bez používateľského účtu môžu nahlásiť podozrivý, nezákonný alebo zakázaný obsah e-mailom na report@getqrbid.com.
 
 Prevádzkovateľ posudzuje nahlásenia individuálne, objektívne a primerane okolnostiam.
 
@@ -199,10 +198,6 @@ Administratívne zásahy ovplyvňujúce priebeh aukcie budú primerane zdokument
 
 Informácie o spracovaní osobných údajov, účeloch spracovania, právnych základoch, dobách uchovávania a právach dotknutých osôb sú uvedené v samostatnom dokumente Ochrana osobných údajov.
 
-Informácie o používaní cookies a podobných technológií sú uvedené v dokumente Pravidlá cookies.
-
-Otázky týkajúce sa ochrany osobných údajov možno adresovať na privacy@getqrbid.com.
-
 ## 16. Ukončenie používania platformy
 
 Používateľ môže prestať používať platformu alebo požiadať o zrušenie svojho účtu.
@@ -246,15 +241,6 @@ Ak sa spor nepodarí vyriešiť dohodou, môže byť predložený príslušnému
 
 V prípade otázok alebo problémov môžete QRBid kontaktovať prostredníctvom nasledujúcich e-mailových adries:
 
-- **info@getqrbid.com** – všeobecné informácie
 - **support@getqrbid.com** – používateľská a technická podpora
-- **privacy@getqrbid.com** – ochrana osobných údajov
 - **legal@getqrbid.com** – právne záležitosti
 - **report@getqrbid.com** – nahlasovanie obsahu a porušení pravidiel
-
-Súvisiace dokumenty:
-
-- Ochrana osobných údajov
-- Pravidlá cookies
-- Pravidlá aukcií
-- Zoznam zakázaných predmetov

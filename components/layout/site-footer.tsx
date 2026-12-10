@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { LanguagePreview } from "@/components/layout/language-preview";
 import { Link } from "@/i18n/navigation";
@@ -7,7 +7,7 @@ import { hasInformationPageLink, informationPageGroups } from "@/lib/information
 const copyrightYear = new Date().getFullYear();
 
 export async function SiteFooter() {
-  const t = await getTranslations("Information");
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("Information")]);
 
   return (
     <footer className="border-t border-border bg-surface">
@@ -23,7 +23,7 @@ export async function SiteFooter() {
             <p className="max-w-40 text-sm text-muted-foreground">{t("tagline")}</p>
           </div>
           {Object.entries(informationPageGroups).map(([group, pages]) => {
-            const availablePages = pages.filter(hasInformationPageLink);
+            const availablePages = pages.filter((page) => hasInformationPageLink(page, locale));
             if (!availablePages.length) return null;
 
             return (
