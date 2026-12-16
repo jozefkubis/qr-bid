@@ -11,6 +11,12 @@ Build QRBid incrementally using a spec-driven workflow. The approved `context/` 
 - Implement only the explicitly approved task scope.
 - Never independently change auction rules, authorization, or bid transaction logic.
 
+## Branches and Environments
+
+- Use a separate feature branch for each change. Check the branch before pushing and open a pull request into `main`. We do not use `develop` at present.
+- Keep the Supabase CLI linked to DEV. Verify the target project and environment before every database operation, including MCP calls. Test with synthetic data on DEV.
+- A merge into `main` can deploy to Production. Never change production without explicit owner approval. Follow the [Feature 29 audit](feature-specs/29-environment-isolation-audit.md) for the production freeze and deferred Stage E.
+
 ## Scoping Rules
 
 - Work on one small, verifiable feature or subsystem at a time.

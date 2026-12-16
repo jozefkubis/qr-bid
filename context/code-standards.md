@@ -32,6 +32,8 @@
 
 ## Server and Data Safety
 
+- Preserve the original 19 [Feature 29 migrations](feature-specs/29-environment-isolation-audit.md). Write changes in new migrations.
+- Explicitly enable RLS on new application tables and define required policies, grants and revocations in the same transaction. Grant only necessary table and function privileges. Verify effective access without relying on DEV defaults.
 - Validate inputs and authenticate and authorize sensitive operations on the server.
 - Keep route handlers and server actions focused and easy to follow.
 - Never trust client-supplied prices, user identities, or auction status.

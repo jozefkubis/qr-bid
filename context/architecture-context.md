@@ -24,6 +24,10 @@ Build a small, secure, maintainable QR-code auction SaaS as a **modular monolith
 
 No Prisma, Liveblocks, Trigger.dev, Vercel Blob, microservices, or payment provider in the MVP.
 
+## Environment Boundaries
+
+Localhost and Vercel Preview use Supabase DEV and Clerk Development. Vercel Production uses Supabase PROD, Clerk Production and Resend. Database, Storage and Realtime follow the same project URL. See the [Feature 29 audit](feature-specs/29-environment-isolation-audit.md) for verified scope and remaining differences.
+
 ## System Boundaries
 
 - `app/` — Routes, pages, layouts, and thin server entry points.

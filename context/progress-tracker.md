@@ -4,6 +4,7 @@ Update this file after meaningful implementation changes or approved product/arc
 
 ## Current Phase
 
+- **[Feature 29 – Izolácia prostredí](feature-specs/29-environment-isolation-audit.md)** zostáva otvorená. Stage D.5 uzatvára dokumentáciu auditov a pripravenosť na bežný vývoj na DEV a samostatných feature vetvách. Produkčné zásahy zostávajú pozastavené. Stage E je odložená. Sedem technických úloh zostáva otvorených.
 - Feature 16 is complete. Feature 17 is complete. Sections 1–4 are implemented locally and manually accepted. Supabase integration, Feature 12 Stage E, Feature 13 My Bids and the corrective auction-location migration are reported deployed. Features 14 and 15 are complete. Feature 15 is deployed and operational on hosted Supabase/Vercel with active Cron and accepted Resend deliveries. Feature 13 acceptance and the paused remainder of Feature 12 remain incomplete.
 
 ## Current Goal
@@ -284,6 +285,18 @@ Update this file after meaningful implementation changes or approved product/arc
 - Corrective migration `20261113200417_fix_photo_policy_bid_permissions.sql` is deployed and structurally verified. The exact Clerk 7.9.23 pin is still local only; Vercel redeployment and the live owner/no-bids, owner/with-bids and foreign-account photo authorization matrix remain pending. The MCP verification role could not impersonate `authenticated`, so no end-user Storage mutation is claimed from the structural audit.
 - Feature 08 browser visual review and interactive Clerk/switcher smoke testing remain for the product owner because this Codex CLI session has no browser host. Code, build and HTTP behavior are verified.
 - Feature 11 responsive visual review and clean interactive walkthrough remain. Code, build, catalogs and the signed-in English list are verified; isolated browser automation was unavailable and the open Edge window had concurrent user input.
+
+## Predbežný produktový plán
+
+Návrhy bez schválenia implementácie alebo záväzného poradia.
+
+- Feature 30 – administrácia a Early Access.
+- Štatistiky zobrazení aukcie a otvorení cez QR odkaz pre administrátora ([GitHub Issue #3](https://github.com/jozefkubis/qr-bid/issues/3)).
+- Ochrana pred spamom a zneužitím.
+- Onboarding.
+- Dokončenie právnych a informačných stránok.
+- Komplexné testovanie.
+- Verejná beta.
 
 ## Next Up
 
