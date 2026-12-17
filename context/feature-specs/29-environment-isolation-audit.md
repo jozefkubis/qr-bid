@@ -1,6 +1,6 @@
 # Feature 29 – Izolácia prostredí a pripravenosť na vývoj
 
-**Stav k 15. 12. 2026** – Stage D.5 uzatvára dokumentáciu auditov a rozhodnutie o bežnom vývoji. Feature 29 zostáva otvorená. Stage E je odložená.
+**Stav k 17. 12. 2026** – G.8.3.1 je overená lokálne. Feature 29 zostáva otvorená. Stage E je odložená.
 
 Cieľom je umožniť vývoj počas reálnej aukcie bez zásahov do produkčnej aplikácie, dát, finalizácie a notifikácií. **GO** platí pre bežný vývoj na DEV a samostatných feature vetvách. **NO-GO** platí pre produkčné zásahy počas zmrazenia.
 
@@ -87,9 +87,9 @@ Bežný lokálny vývoj, push do feature vetvy a Preview verejných stránok maj
 
 Nasledujúcich sedem úloh je evidovaných bez implementácie.
 
-1. **net a cron – MISMATCH, prioritné.** V oboch projektoch majú aplikačné roly USAGE na net. Na PROD má PUBLIC široké práva k HTTP frontu a odpovediam bez RLS. Front môže obsahovať autorizačnú hlavičku. Na cron chýba klientom USAGE, ale zostali objektové práva. Neexponovanie net, cron, private a vault cez PROD Data API nevylučuje priamy SQL prístup. Odchýlky neboli akceptované. Najskôr preveriť závislosti a nacvičiť obmedzenie práv na izolovanom DEV.
+1. **net a cron – MISMATCH, prioritné.** V oboch projektoch majú aplikačné roly USAGE na net. Na PROD má PUBLIC široké práva k HTTP frontu a odpovediam bez RLS. Front môže obsahovať autorizačnú hlavičku. Na cron chýba klientom USAGE, ale zostali objektové práva. Neexponovanie net, cron, private a vault cez PROD Data API nevylučuje priamy SQL prístup. Odchýlky neboli akceptované. Po G.6 je migrácia ACL spravovaných objektov zamietnutá. Zachovať kontrolu prístupových ciest.
 2. **Preview – MISMATCH.** Chýba `SUPABASE_SECRET_KEY`. Pred úplným testom správy fotografií doplniť iba DEV kľúč do Preview po schválení.
-3. **DEV e-maily – MISMATCH.** Pred aktiváciou obmedziť príjemcov na schválené testovacie adresy, overiť cieľ a oddelenie autorizácie, preveriť čakajúci outbox a validovať konfiguráciu pred rezerváciou. Dnes worker rezervuje položky skôr a používa skutočný kontakt z Clerk.
+3. **DEV e-maily – MISMATCH.** Pred aktiváciou obmedziť príjemcov na schválené testovacie adresy, overiť cieľ a oddelenie autorizácie, preveriť čakajúci outbox a ponechať worker vypnutý. G.8.2 doplnila lokálnu validáciu pred rezerváciou. Worker stále používa skutočný kontakt z Clerk.
 4. **Predvolené práva – MISMATCH.** Pre nové tabuľky v public vytvorené rolou postgres má PROD širšie CRUD práva. Pri supabase_admin sú široké v oboch projektoch. Iba DEV má trigger `ensure_rls`. Rola `service_role` mala v public SELECT na 0/10 oproti 10/10 tabuľkám a EXECUTE na 4/21 oproti 20/21 aplikačným funkciám (DEV oproti PROD). Posúdiť vypnutie automatického exponovania a zosúladiť minimálne práva podľa [štandardov](../code-standards.md).
 5. **Ochrana main.** M potvrdilo absenciu ochrany vetvy aj rulesets. Zaviesť ochranu pred priamym pushom a neúmyselným nasadením.
 6. **Dočasné súbory.** Odstrániť sledovanie `supabase/.temp/cli-latest` so zachovaním lokálnej kópie. V `supabase/.gitignore` spresniť existujúce pravidlo `.temp` na `/.temp/`. Samotná úprava pravidla sledovanie neukončí.
@@ -107,3 +107,59 @@ Zosúladenie produkčnej migračnej histórie vyžaduje súčasné splnenie vše
 - Vlastník dal samostatný výslovný súhlas.
 
 Pri budúcej skúške porovnať izolovanú obnovu s čistou databázou vytvorenou z 19 migrácií, vysvetliť rozdiely a nacvičiť zosúladenie evidencie aj návratový postup. Chýbajúca evidencia neoprávňuje opakovane aplikovať migrácie na PROD. Historické overenie zálohy nenahrádza aktuálne overenie.
+
+## G.7 až G.8.2 – notifikačný worker
+
+- **G.7, manuálne potvrdené vlastníkom pre DEV.** Data API je zapnuté, exponované sú iba `public` a `graphql_public`, extra search path je `public, extensions`. Automatické sprístupnenie nových tabuliek je vypnuté.
+- **G.8.1, schválené.** Zostáva Vercel Hobby a Supabase Cron. Projekt vyžaduje nulové dodatočné fixné prevádzkové náklady a žiadne nové platené služby. Budúca autorizácia použije HMAC. Zachovať databázovú finalizáciu, outbox, retry a 48 hodín od sprístupnenia ponuky.
+- **G.8.2, lokálne.** Po existujúcej autorizácii a pred `claim_notification_outbox` worker kontroluje neprázdne hodnoty bez medzier a riadiacich znakov, základné HTTPS adresy aplikácie a Supabase bez prihlasovacích údajov, cesty, query a fragmentu, formát kľúčov Resend a Supabase (`sb_secret_`), typ a zhodu režimu kľúčov Clerk a prítomnosť tajomstva workera. Pri chybe vracia všeobecnú výnimku bez hodnôt. Klienti Resend a Supabase sa vytvárajú pred rezerváciou. Nepribudli premenné ani zmeny autentifikácie.
+- **Overenie.** `node scripts/notification-worker.test.mjs` používa syntetické nastavenia a mocky. G.8.2 overila poradie pred rezerváciou. G.8.3 pridala lokálnu kontrolu povolenej domény a URL projektu na syntetickej konfigurácii. Testy nepotvrdzujú skutočné nastavenia nasadenia ani platnosť a príslušnosť kľúčov u poskytovateľov. Pred nasadením potvrdiť kompatibilitu formátov bez zobrazenia hodnôt.
+- **Otvorené.** DEV worker ponechať vypnutý. Izolácia DEV príjemcov a HMAC sú budúce kroky. Zachovať G.9 pre default privileges a samostatnú revíziu minimálnych aplikačných oprávnení vrátane `private.auction_has_bids`.
+
+## G.8.3 – režimy notifikačného workera
+
+Serverová premenná `QRBID_NOTIFICATION_WORKER_MODE` sa vyhodnotí až po kontrole existujúceho tajomstva POST požiadavky. Bez platnej autorizácie endpoint vracia 401 vo všetkých režimoch.
+
+| Hodnota | Správanie |
+|---|---|
+| `disabled`, chýbajúca, prázdna alebo neznáma hodnota | Vráti `mode=disabled` bez inicializácie klientov, rezervácie a zmeny počtu pokusov. |
+| `simulate` | Vytvorí jednu slovenskú správu o syntetickej ponuke cez existujúcu šablónu s doménou `simulation.example.test`. Vráti iba režim a počet simulácií. Nepoužije externé služby ani outbox. |
+| `live` | Vyžaduje všetky kontroly nižšie. Nesúlad zastaví spracovanie pred rezerváciou. Platná konfigurácia zachová existujúce spracovanie aj počítadlá. |
+
+Lokálne spustenie cez `node scripts/notification-worker.test.mjs` používa izolované syntetické prostredie. Skutočné kľúče ani nový endpoint netreba. Režimy bez doručovania nemenia čakajúce položky ani databázové lehoty.
+
+### Povinný checklist pred merge do main a nasadením
+
+1. Počas zmrazenia a prebiehajúcej reálnej aukcie nemergovať. Po schválení vlastníkom identifikovať posledný funkčný deployment na rollback a zodpovednú osobu na kontrolu nasadenia.
+2. **Pred merge do main** musí vlastník v správnom Vercel projekte pre prostredie **Production** nastaviť `QRBID_NOTIFICATION_WORKER_MODE=live` presne malými písmenami bez medzier. Overiť rozsah a prípadné výnimky. V Preview a Development ponechať premennú nenastavenú alebo `disabled`. Bez potvrdenia zastaviť merge. Nový kód bez premennej vypne doručovanie aj pri platnom tajomstve.
+3. Potvrdiť dostupnosť [systémových premenných Vercel](https://vercel.com/docs/environment-variables/system-environment-variables) za behu funkcie. Vyžadujú sa `VERCEL=1`, `VERCEL_ENV=production` a `VERCEL_TARGET_ENV=production`. Neimitovať ich vlastnými premennými. Overiť dôveryhodnosť Preview a oddelenie kľúčov.
+4. Potvrdiť presné originy `QRBID_APP_URL=https://getqrbid.com` a `NEXT_PUBLIC_SUPABASE_URL=https://hylkwkpuwkpdvqczlkma.supabase.co` (koncové lomítko je povolené). Ak je skutočná kanonická adresa iná, zastaviť a zosúladiť povolenú adresu po schválení. Overiť aj produkčný cieľ existujúceho Cronu.
+5. Bez zverejnenia hodnôt potvrdiť príslušnosť a kompatibilitu kľúčov Clerk (`pk_live_`, `sk_live_`), Supabase (`sb_secret_`), Resend (`re_`) a zhodu `QRBID_WORKER_SECRET` s odosielateľom. Lokálna validácia neoverí platnosť kľúčov u poskytovateľov.
+6. Pred merge zopakovať izolované testy, lint, typy a náhľady. Po schválení vytvoriť nový Production deployment s potvrdenými nastaveniami. Nepoužiť starý Preview build s vývojovými hodnotami.
+7. Po nasadení v rámci schváleného prevádzkového overenia sledovať najbližší pravidelný beh a agregovaný stav outboxu. Samotné HTTP 200 nestačí. Očakávajú sa počítadlá `claimed`, `sent`, `retry`, `permanentFailure`. Odpoveď `disabled` alebo `simulate`, chyba autorizácie či konfigurácie alebo rastúce oneskorenie vyžadujú zásah. Nezapisovať hlavičky, obsah správ ani tajomstvá.
+8. Pri zlyhaní zastaviť nasadenie alebo po schválení obnoviť posledný kompatibilný deployment s platnou autorizáciou. Overiť spracovanie čakajúcich položiek bez ručného prepisovania stavov. Ponechať finalizačný Cron a 48-hodinové lehoty bez zmeny.
+
+Otvorené zostávajú kompatibilita produkčných URL a kľúčov, dôveryhodnosť Preview, ochrana DEV príjemcov, HMAC, minimálne aplikačné práva a G.9 pre default privileges.
+
+## G.8.3.1 – korekcie pred commitom
+
+- **R-01.** Prvý matcher už vylučuje API. Druhý vynechá iba cestu `/api/internal/auction-finalization` s voliteľným koncovým lomítkom. Query nemení výber. Rozhoduje normalizovaná cesta. Ostatné API a tRPC zostávajú v Clerk middleware. Samostatná POST autentifikácia ostáva povinná aj pre disabled a simulate.
+- **R-02.** Po kontrole neprázdnej hodnoty a viditeľných ASCII znakov sa vyžaduje správny prefix a neprázdny zvyšok kľúča. Pri Resend a Supabase sa nepredpokladá ďalšia interná abeceda. Clerk publishable key kontroluje SDK. Legacy JWT ani vývojové kľúče Clerk sa pre live nepovoľujú.
+- **R-03.** Izolované testy cez `node scripts/notification-worker.test.mjs` používajú Next.js matcher z nainštalovanej verzie, skutočný proxy callback, POST handler a aplikačné adaptéry. Mocky zastupujú SDK služieb a odovzdanie do next-intl. Overené sú aj podobné cesty, presmerovanie a volanie ochrany stránok. Bez reálneho HTTP servera sa neoveruje platformové presmerovanie koncového lomítka, produkčné prepisy URL ani správanie samotných poskytovateľov.
+- **R-04.** Ďalšie kroky zostávajú otvorené a vyžadujú samostatné schválenie.
+
+| Etapa | Otvorený rozsah |
+|---|---|
+| G.8.4 | Ochrana DEV príjemcov a prostredí vrátane dôveryhodnosti Preview |
+| G.8.5 | HMAC autorizácia pri zachovaní Supabase Cron |
+| G.8.6 | Súbeh, retry a idempotencia |
+| G.8.7 | Bezpečný prechod a rollback |
+| G.9 | Predvolené databázové oprávnenia (default privileges) |
+
+Samostatne zostáva revízia minimálnych aplikačných oprávnení. Pôvodný zoznam otvorených úloh a odložená Stage E zostávajú v platnosti.
+
+### Otvorené technické úlohy bez implementácie
+
+- **R-05** – preveriť voliteľné `RESEND_BASE_URL` a `RESEND_DEBUG` pred produkčným nasadením.
+- **R-06** – zabezpečiť reprodukovateľné náhľady aj na Node.js bez priamej podpory TypeScriptu.
+- **R-07** – preveriť stabilitu priameho importu tranzitívnej závislosti `@clerk/shared/keys`.

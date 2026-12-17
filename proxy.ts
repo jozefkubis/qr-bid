@@ -57,6 +57,7 @@ export default clerkMiddleware(async (auth, request) => {
 export const config = {
   matcher: [
     "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
-    "/(api|trpc)(.*)",
+    // Only the notification worker authenticates independently of Clerk.
+    "/((?!api/internal/auction-finalization/?$)(?:api|trpc).*)",
   ],
 };

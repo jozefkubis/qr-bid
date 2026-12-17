@@ -2,17 +2,12 @@ import "server-only";
 
 import { Resend, type ErrorResponse } from "resend";
 import { getVerifiedClerkContact } from "@/lib/clerk-user";
+import { readWorkerConfig } from "./worker-config";
 import { buildAuctionResultEmail } from "@/lib/email/auction-result-email";
 import type { Database } from "@/lib/supabase/database.types";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 
 type OutboxJob = Database["public"]["Functions"]["claim_notification_outbox"]["Returns"][number];
-
-function requiredEnvironmentVariable(name: "QRBID_APP_URL" | "RESEND_API_KEY") {
-  const value = process.env[name];
-  if (!value) throw new Error(`Missing required environment variable: ${name}`);
-  return value;
-}
 
 function isTemporaryResendError(error: ErrorResponse) {
   if (error.name === "concurrent_idempotent_requests") return true;
@@ -32,12 +27,29 @@ async function markFailed(job: OutboxJob, errorCode: string, temporary: boolean)
 }
 
 export async function processAuctionNotificationOutbox(limit = 10) {
+  const config = readWorkerConfig();
+  if (config.mode === "disabled") return { mode: config.mode };
+  if (config.mode === "simulate") {
+    // Exercise the real template without accepting input or returning message content.
+    buildAuctionResultEmail({
+      amountMinor: 12500,
+      auctionId: "11111111-2222-4333-8444-555555555555",
+      auctionTitle: "QRBid simulation",
+      currency: "EUR",
+      expiresAt: "2030-01-03T12:00:00Z",
+      locale: "sk",
+      notificationType: "offer_issued",
+      recipientIsOwner: false,
+    }, "https://simulation.example.test");
+    return { mode: config.mode, simulated: 1 };
+  }
+
+  const { appUrl, resendKey } = config;
+  const resend = new Resend(resendKey);
   const supabase = createSupabaseAdminClient();
   const claimed = await supabase.rpc("claim_notification_outbox", { p_limit: limit });
   if (claimed.error) throw claimed.error;
 
-  const resend = new Resend(requiredEnvironmentVariable("RESEND_API_KEY"));
-  const appUrl = requiredEnvironmentVariable("QRBID_APP_URL");
   let sent = 0;
   let retry = 0;
   let permanentFailure = 0;
