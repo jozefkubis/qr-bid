@@ -1,6 +1,6 @@
 # Feature 29 – Izolácia prostredí a pripravenosť na vývoj
 
-**Stav k 17. 12. 2026** – G.8.3.1 je overená lokálne. Feature 29 zostáva otvorená. Stage E je odložená.
+**Stav k 18. 12. 2026** – G.8.4 vrátane G.8.4.1 je lokálne dokončená. Feature 29 zostáva otvorená. Stage E je odložená.
 
 Cieľom je umožniť vývoj počas reálnej aukcie bez zásahov do produkčnej aplikácie, dát, finalizácie a notifikácií. **GO** platí pre bežný vývoj na DEV a samostatných feature vetvách. **NO-GO** platí pre produkčné zásahy počas zmrazenia.
 
@@ -85,11 +85,11 @@ V oboch prostrediach bolo 18 výsledkov VERIFIED a jeden PARTIAL. RLS bolo zapnu
 
 Bežný lokálny vývoj, push do feature vetvy a Preview verejných stránok majú GO podľa [pravidiel vývoja](../ai-workflow-rules.md). Databázové testy patria na DEV so syntetickými dátami. Pred testami fotografií overiť DEV serverovú konfiguráciu. DEV odosielanie e-mailov zostáva vypnuté. Bez zmeny konfigurácie netreba opakovať celý audit.
 
-Nasledujúcich sedem úloh je evidovaných bez implementácie.
+Pôvodných sedem zistení a nadväzujúce rozhodnutia sú uvedené nižšie.
 
 1. **net a cron – MISMATCH, prioritné.** V oboch projektoch majú aplikačné roly USAGE na net. Na PROD má PUBLIC široké práva k HTTP frontu a odpovediam bez RLS. Front môže obsahovať autorizačnú hlavičku. Na cron chýba klientom USAGE, ale zostali objektové práva. Neexponovanie net, cron, private a vault cez PROD Data API nevylučuje priamy SQL prístup. Odchýlky neboli akceptované. Po G.6 je migrácia ACL spravovaných objektov zamietnutá. Zachovať kontrolu prístupových ciest.
 2. **Preview – MISMATCH.** Chýba `SUPABASE_SECRET_KEY`. Pred úplným testom správy fotografií doplniť iba DEV kľúč do Preview po schválení.
-3. **DEV e-maily – MISMATCH.** Pred aktiváciou obmedziť príjemcov na schválené testovacie adresy, overiť cieľ a oddelenie autorizácie, preveriť čakajúci outbox a ponechať worker vypnutý. G.8.2 doplnila lokálnu validáciu pred rezerváciou. Worker stále používa skutočný kontakt z Clerk.
+3. **DEV e-maily – lokálne vyriešené v G.8.4.** DEV worker zostáva vypnutý. Vlastník schválil iba syntetickú simuláciu bez zoznamu povolených príjemcov.
 4. **Predvolené práva – MISMATCH.** Pre nové tabuľky v public vytvorené rolou postgres má PROD širšie CRUD práva. Pri supabase_admin sú široké v oboch projektoch. Iba DEV má trigger `ensure_rls`. Rola `service_role` mala v public SELECT na 0/10 oproti 10/10 tabuľkám a EXECUTE na 4/21 oproti 20/21 aplikačným funkciám (DEV oproti PROD). Posúdiť vypnutie automatického exponovania a zosúladiť minimálne práva podľa [štandardov](../code-standards.md).
 5. **Ochrana main.** M potvrdilo absenciu ochrany vetvy aj rulesets. Zaviesť ochranu pred priamym pushom a neúmyselným nasadením.
 6. **Dočasné súbory.** Odstrániť sledovanie `supabase/.temp/cli-latest` so zachovaním lokálnej kópie. V `supabase/.gitignore` spresniť existujúce pravidlo `.temp` na `/.temp/`. Samotná úprava pravidla sledovanie neukončí.
@@ -114,7 +114,7 @@ Pri budúcej skúške porovnať izolovanú obnovu s čistou databázou vytvoreno
 - **G.8.1, schválené.** Zostáva Vercel Hobby a Supabase Cron. Projekt vyžaduje nulové dodatočné fixné prevádzkové náklady a žiadne nové platené služby. Budúca autorizácia použije HMAC. Zachovať databázovú finalizáciu, outbox, retry a 48 hodín od sprístupnenia ponuky.
 - **G.8.2, lokálne.** Po existujúcej autorizácii a pred `claim_notification_outbox` worker kontroluje neprázdne hodnoty bez medzier a riadiacich znakov, základné HTTPS adresy aplikácie a Supabase bez prihlasovacích údajov, cesty, query a fragmentu, formát kľúčov Resend a Supabase (`sb_secret_`), typ a zhodu režimu kľúčov Clerk a prítomnosť tajomstva workera. Pri chybe vracia všeobecnú výnimku bez hodnôt. Klienti Resend a Supabase sa vytvárajú pred rezerváciou. Nepribudli premenné ani zmeny autentifikácie.
 - **Overenie.** `node scripts/notification-worker.test.mjs` používa syntetické nastavenia a mocky. G.8.2 overila poradie pred rezerváciou. G.8.3 pridala lokálnu kontrolu povolenej domény a URL projektu na syntetickej konfigurácii. Testy nepotvrdzujú skutočné nastavenia nasadenia ani platnosť a príslušnosť kľúčov u poskytovateľov. Pred nasadením potvrdiť kompatibilitu formátov bez zobrazenia hodnôt.
-- **Otvorené.** DEV worker ponechať vypnutý. Izolácia DEV príjemcov a HMAC sú budúce kroky. Zachovať G.9 pre default privileges a samostatnú revíziu minimálnych aplikačných oprávnení vrátane `private.auction_has_bids`.
+- **Otvorené.** DEV worker ponechať vypnutý. Izoláciu DEV príjemcov rieši G.8.4. HMAC zostáva otvorené. Zachovať G.9 pre default privileges a samostatnú revíziu minimálnych aplikačných oprávnení vrátane `private.auction_has_bids`.
 
 ## G.8.3 – režimy notifikačného workera
 
@@ -139,7 +139,7 @@ Lokálne spustenie cez `node scripts/notification-worker.test.mjs` používa izo
 7. Po nasadení v rámci schváleného prevádzkového overenia sledovať najbližší pravidelný beh a agregovaný stav outboxu. Samotné HTTP 200 nestačí. Očakávajú sa počítadlá `claimed`, `sent`, `retry`, `permanentFailure`. Odpoveď `disabled` alebo `simulate`, chyba autorizácie či konfigurácie alebo rastúce oneskorenie vyžadujú zásah. Nezapisovať hlavičky, obsah správ ani tajomstvá.
 8. Pri zlyhaní zastaviť nasadenie alebo po schválení obnoviť posledný kompatibilný deployment s platnou autorizáciou. Overiť spracovanie čakajúcich položiek bez ručného prepisovania stavov. Ponechať finalizačný Cron a 48-hodinové lehoty bez zmeny.
 
-Otvorené zostávajú kompatibilita produkčných URL a kľúčov, dôveryhodnosť Preview, ochrana DEV príjemcov, HMAC, minimálne aplikačné práva a G.9 pre default privileges.
+Otvorené zostávajú kompatibilita produkčných URL a kľúčov, prevádzkové overenie Preview, HMAC, minimálne aplikačné práva a G.9 pre default privileges.
 
 ## G.8.3.1 – korekcie pred commitom
 
@@ -150,7 +150,6 @@ Otvorené zostávajú kompatibilita produkčných URL a kľúčov, dôveryhodnos
 
 | Etapa | Otvorený rozsah |
 |---|---|
-| G.8.4 | Ochrana DEV príjemcov a prostredí vrátane dôveryhodnosti Preview |
 | G.8.5 | HMAC autorizácia pri zachovaní Supabase Cron |
 | G.8.6 | Súbeh, retry a idempotencia |
 | G.8.7 | Bezpečný prechod a rollback |
@@ -163,3 +162,11 @@ Samostatne zostáva revízia minimálnych aplikačných oprávnení. Pôvodný z
 - **R-05** – preveriť voliteľné `RESEND_BASE_URL` a `RESEND_DEBUG` pred produkčným nasadením.
 - **R-06** – zabezpečiť reprodukovateľné náhľady aj na Node.js bez priamej podpory TypeScriptu.
 - **R-07** – preveriť stabilitu priameho importu tranzitívnej závislosti `@clerk/shared/keys`.
+
+## G.8.4 a G.8.4.1 – lokálne dokončené 18. 12. 2026
+
+- **Rozhodnutie vlastníka.** Na localhost a DEV sa testuje iba synteticky. DEV worker zostáva vypnutý. Reálne doručovanie cez worker je zakázané na localhost, DEV aj Preview. Production vyžaduje samostatné schválenie konfigurácie a nasadenia podľa checklistu G.8.3 vrátane overenia systémových premenných Preview a oddelenia kľúčov.
+- **Režimy.** Po autorizácii chýbajúci, prázdny alebo neznámy režim skončí ako `disabled` bez externých operácií. `simulate` iba lokálne vykreslí existujúcu šablónu so syntetickými údajmi. Ani jeden režim nepristupuje k outboxu či kontaktom. Jediné nájdené odoslanie aukčného e-mailu je vo vetve `live`. Náhľady iba renderujú obsah. Autentifikačné správy Clerk sú samostatné.
+- **G.8.4-01.** G.8.4.1 zachováva produkčné kontroly a porovnáva normalizované originy Supabase zo zostavenia a za behu. Chýbajúca runtime URL alebo nezhoda zastaví `live` pred vytvorením klientov. Overený origin dostane priamo jeden klient pre rezerváciu aj zápis úspechu či zlyhania.
+- **Dôkazy.** 23/23 izolovaných testov PASS vrátane oboch smerov nesúladu PROD a DEV, chýbajúcej runtime URL a zhodnej konfigurácie s kontrolou presnej URL klienta. Testy modelujú dosadenie pri zostavení. ESLint PASS. TypeScript PASS v izolovanej kópii po `next typegen`. Lokálna cache obsahovala typy odstránenej stránky. Nasadené prostredia ani doručovanie sa netestovali.
+- **Prekrytie.** G.12 má lokálne pokrytú ochranu DEV príjemcov. G.13 má pokryté režimy, autorizáciu, izoláciu prostredí a spracovanie syntetickej úlohy. Úplný pôvodný rozsah G.12 a G.13 nie je doložený, preto ich samostatne neuzatvárame. Prevádzkové overenie, súbeh, retry a idempotencia zostávajú otvorené. G.8.5 vyžaduje samostatné schválenie.

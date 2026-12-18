@@ -15,8 +15,12 @@ function isTemporaryResendError(error: ErrorResponse) {
   return status === null || status === 408 || status === 429 || status >= 500;
 }
 
-async function markFailed(job: OutboxJob, errorCode: string, temporary: boolean) {
-  const supabase = createSupabaseAdminClient();
+async function markFailed(
+  supabase: ReturnType<typeof createSupabaseAdminClient>,
+  job: OutboxJob,
+  errorCode: string,
+  temporary: boolean,
+) {
   const result = await supabase.rpc("mark_notification_outbox_failed", {
     p_job_id: job.job_id,
     p_error_code: errorCode,
@@ -46,7 +50,7 @@ export async function processAuctionNotificationOutbox(limit = 10) {
 
   const { appUrl, resendKey } = config;
   const resend = new Resend(resendKey);
-  const supabase = createSupabaseAdminClient();
+  const supabase = createSupabaseAdminClient(config.supabaseUrl);
   const claimed = await supabase.rpc("claim_notification_outbox", { p_limit: limit });
   if (claimed.error) throw claimed.error;
 
@@ -76,7 +80,7 @@ export async function processAuctionNotificationOutbox(limit = 10) {
       }, { idempotencyKey: `qrbid-auction-result/${job.job_id}` });
 
       if (response.error) {
-        const status = await markFailed(job, response.error.name, isTemporaryResendError(response.error));
+        const status = await markFailed(supabase, job, response.error.name, isTemporaryResendError(response.error));
         if (status === "retry") retry += 1;
         else permanentFailure += 1;
         continue;
@@ -91,7 +95,7 @@ export async function processAuctionNotificationOutbox(limit = 10) {
       sent += 1;
     } catch (error) {
       const code = error instanceof Error ? error.name || "worker_error" : "worker_error";
-      const status = await markFailed(job, code, true);
+      const status = await markFailed(supabase, job, code, true);
       if (status === "retry") retry += 1;
       else permanentFailure += 1;
     }

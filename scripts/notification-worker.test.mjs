@@ -34,9 +34,13 @@ const valid = {
 };
 
 // Load the actual TS modules with a private environment and no fallback to real services.
-function load(file, env, imports) {
+function load(file, env, imports, buildUrl = env.NEXT_PUBLIC_SUPABASE_URL) {
   const source = readFileSync(new URL("../lib/notifications/" + file, import.meta.url), "utf8");
-  const { outputText } = ts.transpileModule(source, {
+  // Model Next.js build-time substitution only for direct references.
+  const compiledSource = source.replaceAll(
+    "process.env.NEXT_PUBLIC_SUPABASE_URL", () => JSON.stringify(buildUrl) ?? "undefined",
+  );
+  const { outputText } = ts.transpileModule(compiledSource, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   });
   const exports = {};
@@ -53,13 +57,15 @@ function load(file, env, imports) {
 
 const template = load("../email/auction-result-email.ts", {}, {});
 
-function fixture(overrides = {}, base = { ...production, ...valid }) {
+function fixture(overrides = {}, base = { ...production, ...valid }, buildUrl) {
   const events = [];
   const env = { ...base, ...overrides };
-  const config = load("worker-config.ts", env, { "@clerk/shared/keys": keys });
+  const clientUrls = [];
+  const config = load("worker-config.ts", env, { "@clerk/shared/keys": keys }, buildUrl);
   const supabase = load("../supabase/server.ts", env, {
     "@supabase/supabase-js": {
-      createClient() {
+      createClient(url) {
+        clientUrls.push(url);
         events.push("supabase");
         return {
           rpc(name, args) {
@@ -135,11 +141,11 @@ function fixture(overrides = {}, base = { ...production, ...valid }) {
     return handle?.(request);
   }
   const post = (secret, path = endpoint) => dispatch(path, secret, route.POST);
-  return { events, run: worker.processAuctionNotificationOutbox, post, dispatch };
+  return { events, clientUrls, run: worker.processAuctionNotificationOutbox, post, dispatch };
 }
 
-async function rejectsBeforeClaim(overrides) {
-  const { events, run } = fixture(overrides);
+async function rejectsBeforeClaim(overrides, buildUrl) {
+  const { events, run } = fixture(overrides, undefined, buildUrl);
   await assert.rejects(run(), (error) => {
     assert.equal(error.message, "Invalid notification worker configuration.");
     assert.doesNotMatch(error.stack, /synthetic|example\.test|sensitive/);
@@ -173,6 +179,26 @@ test("malformed origins and credentials fail without exposing values", async () 
     { CLERK_SECRET_KEY: "sk_test_sensitive" },
     { NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_test_sensitive" },
   ]) await rejectsBeforeClaim(overrides);
+});
+
+const productionUrl = valid.NEXT_PUBLIC_SUPABASE_URL.replace(/\/$/, "");
+const developmentUrl = "https://dev.example.test";
+
+for (const [scenario, buildUrl, runtimeUrl] of [
+  ["production build with development runtime", productionUrl, developmentUrl],
+  ["development build with production runtime", developmentUrl, productionUrl],
+  ["production build without runtime URL", productionUrl, undefined],
+]) {
+  test(scenario + " stops before any service call", async () => {
+    await rejectsBeforeClaim({ NEXT_PUBLIC_SUPABASE_URL: runtimeUrl }, buildUrl);
+  });
+}
+
+test("matching production origins pass the exact validated origin to Supabase", async () => {
+  const { run, clientUrls } = fixture({ NEXT_PUBLIC_SUPABASE_URL: productionUrl + "/" },
+    undefined, productionUrl);
+  assert.equal((await run()).sent, 1);
+  assert.deepEqual(clientUrls, [productionUrl]);
 });
 
 test("valid configuration prepares clients before claim and processes one mock job", async () => {
