@@ -170,3 +170,47 @@ Samostatne zostáva revízia minimálnych aplikačných oprávnení. Pôvodný z
 - **G.8.4-01.** G.8.4.1 zachováva produkčné kontroly a porovnáva normalizované originy Supabase zo zostavenia a za behu. Chýbajúca runtime URL alebo nezhoda zastaví `live` pred vytvorením klientov. Overený origin dostane priamo jeden klient pre rezerváciu aj zápis úspechu či zlyhania.
 - **Dôkazy.** 23/23 izolovaných testov PASS vrátane oboch smerov nesúladu PROD a DEV, chýbajúcej runtime URL a zhodnej konfigurácie s kontrolou presnej URL klienta. Testy modelujú dosadenie pri zostavení. ESLint PASS. TypeScript PASS v izolovanej kópii po `next typegen`. Lokálna cache obsahovala typy odstránenej stránky. Nasadené prostredia ani doručovanie sa netestovali.
 - **Prekrytie.** G.12 má lokálne pokrytú ochranu DEV príjemcov. G.13 má pokryté režimy, autorizáciu, izoláciu prostredí a spracovanie syntetickej úlohy. Úplný pôvodný rozsah G.12 a G.13 nie je doložený, preto ich samostatne neuzatvárame. Prevádzkové overenie, súbeh, retry a idempotencia zostávajú otvorené. G.8.5 vyžaduje samostatné schválenie.
+
+## G.8.5.1 – QRBid Worker HMAC v1
+
+Samostatný serverový modul `lib/notifications/worker-hmac.ts` overuje podpis a časovú platnosť. Endpoint naďalej používa pôvodné tajomstvo. HMAC nie je aktivovaný a neexistuje fallback.
+
+### Formát požiadavky
+
+- Iba `POST` na presnú cestu `/api/internal/auction-finalization` bez koncového lomítka a query. Budúci adaptér musí odovzdať celý cieľ vrátane prípadnej query a pôvodné bajty tela. Telo má presne dva bajty `7b 7d` ({}), bez BOM, medzier alebo nového riadka. Nepoužiť parsovanie a opätovnú serializáciu JSON.
+- Každá z nasledujúcich hlavičiek je povinná práve raz. Chýbajúce, prázdne alebo zlúčené duplicitné hodnoty neprejdú.
+
+| Hlavička | Hodnota |
+|---|---|
+| `x-qrbid-worker-timestamp` | Nezáporné celé Unix sekundy UTC v desiatkovej sústave, iba ASCII číslice bez znamienka a úvodných núl okrem samotnej nuly, najviac 9007199254740991. |
+| `x-qrbid-worker-request-id` | Nové UUID v4 v tvare 8-4-4-4-12, malé hex znaky, verzia 4, variant 8, 9, a alebo b. |
+| `x-qrbid-worker-signature` | Presne `v1=` a 64 malých hex znakov. Po kontrole formátu porovnať 32 bajtov cez `timingSafeEqual`. |
+
+### Podpis pre PostgreSQL
+
+Raz vypočítať čas ako `floor(extract(epoch from clock_timestamp()))::bigint` a vygenerovať UUID v4. Do hlavičiek aj správy použiť rovnaké textové hodnoty. Spojiť šesť polí v uvedenom poradí piatimi LF (bajt 0a), bez CR a bez koncového LF. Syntetický príklad pre testovací čas 1797595200:
+
+```text
+v1
+POST
+/api/internal/auction-finalization
+1797595200
+11111111-2222-4333-8444-555555555555
+{}
+```
+
+Správa aj tajomstvo sú UTF-8 bez ďalšieho dekódovania alebo normalizácie. Chýbajúce, prázdne alebo výhradne biele tajomstvo odmietnuť. Pri platnom tajomstve zachovať všetky znaky vrátane okrajových medzier. Tajomstvo sa neposiela ani neloguje. Referenčný výraz pre budúce použitie s pgcrypto:
+
+```sql
+'v1=' || encode(hmac(convert_to(message, 'UTF8'), convert_to(secret, 'UTF8'), 'sha256'), 'hex')
+```
+
+Nezávislý vektor v `scripts/notification-worker-hmac.test.mjs` používa uvedenú správu a syntetický kľúč. Očakávaný podpis bol vypočítaný cez Python hmac.digest. Kompatibilita so skutočným PostgreSQL odosielateľom zatiaľ nebola testovaná.
+
+### Časová platnosť a opakované požiadavky
+
+Server používa celé sekundy zaokrúhlené nadol. Platí `now - 300 <= timestamp <= now + 30` vrátane oboch hraníc. Čas poskytuje server, nikdy odosielateľ ako náhradu serverových hodín. V rámci okna môže rovnaký podpis prejsť opakovane.
+
+**Povinná nasledujúca etapa pred aktiváciou** musí po overení podpisu a pred spracovaním atómovo zaevidovať podpísané UUID v PostgreSQL a odmietnuť duplicity aj pri súbehu. Evidenciu uchovať aspoň do uplynutia platnosti požiadavky. Zostáva integrácia odosielateľa a endpointu, správa a rotácia tajomstva a schválený prechod bez fallbacku.
+
+Lokálne prešlo 13/13 HMAC testov a 23/23 pôvodných worker testov, ESLint a TypeScript s čerstvými typmi trás v izolovanej kópii.
