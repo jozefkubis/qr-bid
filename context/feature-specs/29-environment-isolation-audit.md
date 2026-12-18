@@ -243,3 +243,32 @@ rollback;
 Prakticky overené v pamäti cez PGlite 0.4.3 (PostgreSQL 17.5, pgcrypto 1.3 v extensions). SQL test prešiel vrátane UTF-8 kľúča s medzerami. Pri priamom porovnaní s Node.js sa zhodovalo všetkých 32 bajtov referenčného aj dynamického podpisu. Oba prijal verifyWorkerHmac. Všetky tri testovacie roly dostali pri volaní chybu 42501 aj s USAGE na private. Presun pgcrypto do public v testovacej databáze viedol k očakávanému odmietnutiu migrácie.
 
 DEV a PROD neoverené. Bez napojenia na Vault, Cron, pg_net alebo endpoint. Pred aktiváciou zostáva evidencia UUID, rozhodnutie o správe kľúča a integrácia vrátane ochrany pred logovaním parametrov. Reálny kľúč nevkladať do SQL textu.
+
+## G.8.5.3 – Atómová evidencia použitých UUID
+
+Migrácia `20261218130000_feature29_worker_replay.sql` ukladá v `private.worker_requests` iba UUID v4 (primárny kľúč), čas prijatia podľa databázy a expiráciu presne o 24 hodín. To pokrýva celé okno HMAC v1 aj pri predstihu 30 sekúnd. Záznam sa pri konflikte nemení. RLS je zapnuté bez klientskych politík. PUBLIC, anon, authenticated a service_role nemajú priame práva na tabuľku. Vlastník môže spustiť `select private.cleanup_worker_requests();` na zmazanie expirovaných riadkov. Funkcia vráti počet zmazaných riadkov. Bez spustenia čistenia údaje zostanú uložené aj dlhšie. Plánovanie zostáva otvorené.
+
+### Zmluva pre budúci worker
+
+1. Overiť HMAC v1 vrátane kanonického formátu a časového okna. RPC samotné neoveruje podpis.
+2. Cez serverový klient service_role zavolať `public.consume_worker_request(p_request_id text, p_seconds bigint)` s overeným UUID a podpísanými Unix sekundami. Data API už exponuje public. SECURITY DEFINER umožňuje úzky zápis bez sprístupnenia private. Funkcia má prázdny search_path, kontroluje UUID a okno podľa databázy. INSERT ON CONFLICT DO NOTHING rozhoduje o prijatí bez predchádzajúceho čítania. Po čakaní na zámok sa pri úspešnom vložení znovu kontroluje expirácia.
+3. Outbox spracovať iba po potvrdení samostatnej transakcie RPC bez chyby s výsledkom presne true. False znamená duplicitu. Neplatné alebo expirované vstupy vyvolajú chybu. Pri chybe, výpadku, neurčitom výsledku alebo timeoute zastaviť spracovanie bez fallbacku. Pri ďalšom pokuse použiť nový podpísaný request. Idempotencia outboxu zostáva potrebná.
+
+### Lokálny test
+
+V izolovanom prostredí G.8.5.2 spustiť po oboch migráciách ako vlastník s prázdnou evidenciou `supabase/tests/feature29_worker_replay_test.sql`. Test používa vlastné BEGIN a ROLLBACK, preto migrácie v dočasnej databáze najprv potvrdiť. Prešlo na PGlite PostgreSQL 17.5 aj natívnom PostgreSQL 19 z lokálneho balíka embedded-postgres beta vrátane SQL testu podpisovania. Prešlo 13/13 HMAC a 23/23 worker testov. Päť starších testov Feature 15 a 19 sa zastavilo na chýbajúcom pgTAP plan(integer). Ich výsledky sú neoverené.
+
+Súbeh bol overený na natívnom PostgreSQL cez dve nezávislé spojenia. Reprodukcia v dvoch lokálnych reláciách psql v jednorazovej databáze po potvrdení migrácií:
+
+- V B zistiť PID cez `select pg_backend_pid();`. V oboch reláciách použiť `set role service_role;`.
+- V A spustiť `begin;` a potom v A aj B rovnaký príkaz s čerstvým UUID. A vráti true, B čaká.
+
+```sql
+select public.consume_worker_request('11111111-2222-4333-8444-555555555555',
+  floor(extract(epoch from clock_timestamp()))::bigint);
+```
+
+- V A potvrdiť blokovanie cez `select pg_backend_pid() = any(pg_blocking_pids(PID_B));` po dosadení PID. Po COMMIT v A vráti B false. Po zopakovaní s novým UUID a ROLLBACK v A vráti B true. V oboch prípadoch ostane jeden riadok.
+- Pri treťom UUID použiť v B čas o 299 sekúnd starší. Po potvrdení blokovania počkať aspoň dve sekundy a v A vykonať ROLLBACK. B skončí chybou 22023 a UUID nezostane uložené.
+
+Hostované práva, Data API a integrácia s endpointom zostávajú neoverené. Bez aktivácie HMAC a bez zmeny Cronu.
