@@ -214,3 +214,32 @@ Server používa celé sekundy zaokrúhlené nadol. Platí `now - 300 <= timesta
 **Povinná nasledujúca etapa pred aktiváciou** musí po overení podpisu a pred spracovaním atómovo zaevidovať podpísané UUID v PostgreSQL a odmietnuť duplicity aj pri súbehu. Evidenciu uchovať aspoň do uplynutia platnosti požiadavky. Zostáva integrácia odosielateľa a endpointu, správa a rotácia tajomstva a schválený prechod bez fallbacku.
 
 Lokálne prešlo 13/13 HMAC testov a 23/23 pôvodných worker testov, ESLint a TypeScript s čerstvými typmi trás v izolovanej kópii.
+
+## G.8.5.2 – Izolované podpisovanie v PostgreSQL
+
+Migrácia `20261218120000_feature29_worker_hmac_v1.sql` pridáva iba `private.sign_worker_hmac_v1(text, bigint, uuid)`. Prvý argument je kľúč od interného volajúceho. Predvolené argumenty generujú Unix sekundy a UUID v4 raz na volanie. Explicitné hodnoty umožňujú reprodukovať vektor G.8.5.1. Výsledný riadok obsahuje `worker_timestamp`, `request_id` a `signature`. Pri neplatných hodnotách funkcia nevráti riadok. Budúci odosielateľ musí použiť presne vrátené hodnoty a pri chýbajúcom riadku zastaviť odoslanie.
+
+Funkcia má SECURITY INVOKER, prázdny search_path a odobraté EXECUTE pre PUBLIC, anon, authenticated a service_role. Migrácia vyžaduje, aby extensions.hmac(bytea,bytea,text) patrila pgcrypto. Pôvodné migrácie túto podmienku nezaručujú. Pri nesúlade sa migrácia zastaví. Rozšírenia ani ich práva neupravuje.
+
+### Lokálne overenie
+
+V čistej izolovanej UTF-8 databáze PostgreSQL 17 s dostupným pgcrypto a bez existujúcich aplikačných rolí spusti ako vlastník v jednej relácii psql z koreňa projektu. Použi výhradne lokálnu testovaciu databázu s právom vytvoriť roly a rozšírenie.
+
+```sql
+\set ON_ERROR_STOP on
+begin;
+create role anon;
+create role authenticated;
+create role service_role;
+create schema private;
+create schema extensions;
+alter default privileges grant execute on functions to anon, authenticated, service_role;
+create extension pgcrypto with schema extensions;
+\i supabase/migrations/20261218120000_feature29_worker_hmac_v1.sql
+\i supabase/tests/feature29_worker_hmac_v1_test.sql
+rollback;
+```
+
+Prakticky overené v pamäti cez PGlite 0.4.3 (PostgreSQL 17.5, pgcrypto 1.3 v extensions). SQL test prešiel vrátane UTF-8 kľúča s medzerami. Pri priamom porovnaní s Node.js sa zhodovalo všetkých 32 bajtov referenčného aj dynamického podpisu. Oba prijal verifyWorkerHmac. Všetky tri testovacie roly dostali pri volaní chybu 42501 aj s USAGE na private. Presun pgcrypto do public v testovacej databáze viedol k očakávanému odmietnutiu migrácie.
+
+DEV a PROD neoverené. Bez napojenia na Vault, Cron, pg_net alebo endpoint. Pred aktiváciou zostáva evidencia UUID, rozhodnutie o správe kľúča a integrácia vrátane ochrany pred logovaním parametrov. Reálny kľúč nevkladať do SQL textu.
